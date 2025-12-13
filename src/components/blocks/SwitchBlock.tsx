@@ -100,16 +100,12 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
 
       {/* Cases */}
       {block.cases.map((switchCase) => (
-        <div key={switchCase.id}>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border-x border-t-0 border-b border-neutral-200 dark:border-neutral-700 p-2 flex items-center justify-between px-4 relative">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide">
-              <span className="material-symbols-outlined text-[16px]">subdirectory_arrow_right</span>
-              <span>Case "{switchCase.value}"</span>
-            </div>
-            <div className="flex-1 h-px bg-neutral-200 dark:bg-neutral-700 mx-3"></div>
+        <div key={switchCase.id} className="group/case">
+          <div className="bg-white dark:bg-[#1e1e1e] border-x border-neutral-200 dark:border-neutral-700 p-2 px-3 flex items-center justify-between">
+            <span className="text-xs font-bold text-amber-600 dark:text-amber-400">Case "{switchCase.value}"</span>
             <button
               onClick={() => removeCase(switchCase.id)}
-              className="flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-colors"
+              className="opacity-0 group-hover/case:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-opacity"
             >
               <span className="material-symbols-outlined text-[16px]">delete</span>
             </button>
@@ -131,16 +127,12 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
 
       {/* Default case */}
       {block.hasDefault && (
-        <>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border-x border-t border-b border-neutral-200 dark:border-neutral-700 p-2 flex items-center justify-between px-4 relative">
-            <div className="flex items-center gap-2 text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">
-              <span className="material-symbols-outlined text-[16px]">subdirectory_arrow_right</span>
-              <span>Default</span>
-            </div>
-            <div className="flex-1 h-px bg-neutral-200 dark:bg-neutral-700 mx-3"></div>
+        <div className="group/default">
+          <div className="bg-white dark:bg-[#1e1e1e] border-x border-neutral-200 dark:border-neutral-700 p-2 px-3 flex items-center justify-between">
+            <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Default</span>
             <button
               onClick={() => updateBlock(block.id, { hasDefault: false, defaultBlocks: [] })}
-              className="flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-colors"
+              className="opacity-0 group-hover/default:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-opacity"
             >
               <span className="material-symbols-outlined text-[16px]">delete</span>
             </button>
@@ -157,7 +149,7 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
               </div>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-b-lg p-2 px-3 text-xs font-bold text-neutral-400 flex items-center justify-between">

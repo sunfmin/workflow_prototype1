@@ -44,7 +44,7 @@ export function NestedInsertionZone({ parentId, section, position }: NestedInser
 
   return (
     <div
-      className="h-4 flex items-center cursor-pointer hover:h-6 transition-all"
+      className="relative h-2 flex items-center cursor-pointer z-20"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}

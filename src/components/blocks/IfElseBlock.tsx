@@ -121,15 +121,11 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
       {/* Else separator */}
       {block.hasElse && (
         <>
-          <div className="bg-neutral-100 dark:bg-neutral-800 border-x border-t border-neutral-200 dark:border-neutral-700 p-2 flex items-center justify-between px-4 relative">
-            <div className="flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wide">
-              <span className="material-symbols-outlined text-[16px]">subdirectory_arrow_right</span>
-              <span>Else</span>
-            </div>
-            <div className="flex-1 h-px bg-neutral-200 dark:bg-neutral-700 mx-3"></div>
+          <div className="group/else bg-white dark:bg-[#1e1e1e] border-x border-neutral-200 dark:border-neutral-700 p-2 px-3 flex items-center justify-between">
+            <span className="text-xs font-bold text-blue-600 dark:text-blue-400">Else</span>
             <button
               onClick={() => updateBlock(block.id, { hasElse: false, elseBlocks: [] })}
-              className="flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-colors"
+              className="opacity-0 group-hover/else:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-opacity"
               title="Remove Else Block"
             >
               <span className="material-symbols-outlined text-[16px]">delete</span>
