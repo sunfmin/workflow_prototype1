@@ -30,6 +30,7 @@ interface WorkflowListItem {
 interface WorkflowContextValue {
   workflow: Workflow;
   workflowList: WorkflowListItem[];
+  selectedBlockId: string | null;
   canUndo: boolean;
   canRedo: boolean;
   addBlock: (type: BlockType, parentId?: string, position?: number) => void;
@@ -38,9 +39,10 @@ interface WorkflowContextValue {
   moveBlock: (id: string, targetParentId: string | undefined, position: number) => void;
   toggleCollapse: (id: string) => void;
   updateName: (name: string) => void;
+  selectBlock: (id: string | null) => void;
   undo: () => void;
   redo: () => void;
-  createWorkflow: (name?: string) => void;
+  createWorkflow: (name?: string) => string;
   switchWorkflow: (id: string) => void;
   deleteWorkflow: (id: string) => void;
 }
@@ -485,7 +487,12 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
   const undo = useCallback(() => dispatch({ type: 'UNDO' }), []);
   const redo = useCallback(() => dispatch({ type: 'REDO' }), []);
 
-  const createWorkflow = useCallback((name?: string) => {
+  const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
+  const selectBlock = useCallback((id: string | null) => {
+    setSelectedBlockId(id);
+  }, []);
+
+  const createWorkflow = useCallback((name?: string): string => {
     const newWorkflow = createEmptyWorkflow(name || 'New Workflow');
     saveWorkflow(newWorkflow);
     
@@ -503,6 +510,7 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
     
     storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, newWorkflow.id);
     dispatch({ type: 'SET_WORKFLOW', payload: newWorkflow });
+    return newWorkflow.id;
   }, []);
 
   const switchWorkflow = useCallback((id: string) => {
@@ -542,6 +550,7 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
       value={{
         workflow: state.present.workflow,
         workflowList,
+        selectedBlockId,
         canUndo: state.past.length > 0,
         canRedo: state.future.length > 0,
         addBlock,
@@ -550,6 +559,7 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
         moveBlock,
         toggleCollapse,
         updateName,
+        selectBlock,
         undo,
         redo,
         createWorkflow,

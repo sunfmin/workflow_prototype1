@@ -1,80 +1,83 @@
 import { test, expect } from '@playwright/test';
 import { clearLocalStorage, setupConsoleErrorCapture } from './utils/test-helpers';
 
-test.describe('Workflow CRUD', () => {
+test.describe('Workflow List Page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
   });
 
-  test('should display workflow list toggle button', async ({ page }) => {
+  test('should display workflow list page with workflows', async ({ page }) => {
     const errors = await setupConsoleErrorCapture(page);
     
-    const toggleButton = page.getByTestId('workflow-list-toggle');
-    await expect(toggleButton).toBeVisible();
+    // Should show workflow grid
+    const workflowGrid = page.getByTestId('workflow-grid');
+    await expect(workflowGrid).toBeVisible();
+    
+    // Should have at least one workflow card (seed workflow)
+    const workflowCards = page.locator('[data-testid^="workflow-card-"]');
+    await expect(workflowCards.first()).toBeVisible();
     
     expect(errors).toHaveLength(0);
   });
 
-  test('should open workflow list dropdown', async ({ page }) => {
+  test('should display create workflow button', async ({ page }) => {
     const errors = await setupConsoleErrorCapture(page);
     
-    const toggleButton = page.getByTestId('workflow-list-toggle');
-    await toggleButton.click();
-    
-    // Should show create button
     const createButton = page.getByTestId('create-workflow-button');
     await expect(createButton).toBeVisible();
     
     expect(errors).toHaveLength(0);
   });
 
-  test('should create a new workflow', async ({ page }) => {
+  test('should create a new workflow and navigate to editor', async ({ page }) => {
     const errors = await setupConsoleErrorCapture(page);
-    
-    // Open workflow list
-    const toggleButton = page.getByTestId('workflow-list-toggle');
-    await toggleButton.click();
     
     // Click create
     const createButton = page.getByTestId('create-workflow-button');
     await createButton.click();
     
-    // Workflow title should change to "New Workflow"
-    await expect(page.getByTestId('workflow-title')).toHaveText('New Workflow');
+    // Should navigate to editor
+    await page.waitForURL(/\/workflow\//);
     
-    // Canvas should be empty (no blocks except Start)
-    const blocks = await page.locator('[data-block-id]').count();
-    expect(blocks).toBe(0);
+    // Workflow title should be "New Workflow"
+    await expect(page.getByTestId('workflow-title')).toHaveText('New Workflow');
     
     expect(errors).toHaveLength(0);
   });
 
-  test('should switch between workflows', async ({ page }) => {
+  test('should navigate to editor when clicking workflow card', async ({ page }) => {
     const errors = await setupConsoleErrorCapture(page);
     
-    // Create a new workflow first
-    const toggleButton = page.getByTestId('workflow-list-toggle');
-    await toggleButton.click();
+    // Click on first workflow card
+    const firstCard = page.locator('[data-testid^="workflow-card-"]').first();
+    await firstCard.click();
     
-    const createButton = page.getByTestId('create-workflow-button');
-    await createButton.click();
+    // Should navigate to editor
+    await page.waitForURL(/\/workflow\//);
     
-    // Now we should have 2 workflows
-    await toggleButton.click();
+    // Should see canvas
+    await expect(page.getByTestId('canvas')).toBeVisible();
     
-    // Should see both workflows in the list
-    const workflowItems = page.locator('[data-testid^="workflow-item-"]');
-    await expect(workflowItems).toHaveCount(2);
+    expect(errors).toHaveLength(0);
+  });
+
+  test('should navigate back to list from editor', async ({ page }) => {
+    const errors = await setupConsoleErrorCapture(page);
     
-    // Click on the first workflow (seed workflow)
-    await workflowItems.first().click();
+    // Go to editor first
+    const firstCard = page.locator('[data-testid^="workflow-card-"]').first();
+    await firstCard.click();
+    await page.waitForURL(/\/workflow\//);
     
-    // Should have blocks again
-    await page.waitForTimeout(500);
-    const blocks = await page.locator('[data-block-id]').count();
-    expect(blocks).toBeGreaterThan(0);
+    // Click back button
+    const backButton = page.getByTestId('back-to-list-button');
+    await backButton.click();
+    
+    // Should be back on list page
+    await page.waitForURL('/');
+    await expect(page.getByTestId('workflow-grid')).toBeVisible();
     
     expect(errors).toHaveLength(0);
   });

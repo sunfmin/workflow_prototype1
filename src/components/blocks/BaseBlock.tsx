@@ -49,9 +49,16 @@ const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg
 };
 
 export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
-  const { deleteBlock } = useWorkflow();
+  const { deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const definition = BLOCK_DEFINITIONS[block.type];
   const colors = colorClasses[definition.color] || colorClasses.blue;
+  const isSelected = selectedBlockId === block.id;
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    selectBlock(block.id);
+    onClick?.();
+  };
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -60,10 +67,10 @@ export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
 
   return (
     <div
-      onClick={onClick}
+      onClick={handleClick}
       data-testid={`block-${block.id}`}
       data-block-id={block.id}
-      className={`group/base bg-white dark:bg-[#1e1e1e] border ${colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10`}
+      className={`group/base bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10`}
     >
       <span className={`material-symbols-outlined ${colors.iconText} text-[20px]`}>
         {definition.icon}

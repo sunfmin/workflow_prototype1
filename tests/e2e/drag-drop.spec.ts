@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { clearLocalStorage, setupConsoleErrorCapture } from './utils/test-helpers';
+import { clearLocalStorage, setupConsoleErrorCapture, navigateToEditor } from './utils/test-helpers';
 
 test.describe('Drag and Drop', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should have draggable blocks in sidebar', async ({ page }) => {
@@ -37,6 +38,7 @@ test.describe('Drop Zones Visibility', () => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should hide drop zones when not dragging (reduces visual noise)', async ({ page }) => {
@@ -62,6 +64,7 @@ test.describe('Block Removal', () => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should show delete button on block hover', async ({ page }) => {
@@ -80,6 +83,9 @@ test.describe('Block Removal', () => {
 
   test('should remove block when clicking delete button', async ({ page }) => {
     const errors = await setupConsoleErrorCapture(page);
+    
+    // Wait for blocks to load
+    await page.waitForSelector('[data-block-id]', { timeout: 5000 });
     
     // Get initial block count
     const initialBlocks = await page.locator('[data-block-id]').count();

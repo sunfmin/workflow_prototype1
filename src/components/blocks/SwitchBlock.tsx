@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { SwitchBlock as SwitchBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
@@ -11,7 +12,15 @@ interface SwitchBlockProps {
 }
 
 export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProps) {
-  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const [isHovered, setIsHovered] = useState(false);
+  const isSelected = selectedBlockId === block.id;
+  const showDropZones = isDragging || isHovered;
+
+  const handleBlockClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    selectBlock(block.id);
+  };
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -109,7 +118,7 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && isDragging && (
+            {onDropToZone && showDropZones && (
               <DropZone parentId={`${block.id}:case:${switchCase.id}`} onDrop={onDropToZone} label={`Drop in Case`} />
             )}
           </div>
@@ -141,7 +150,7 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && isDragging && (
+            {onDropToZone && showDropZones && (
               <DropZone parentId={`${block.id}:default`} onDrop={onDropToZone} label="Drop in Default" />
             )}
           </div>

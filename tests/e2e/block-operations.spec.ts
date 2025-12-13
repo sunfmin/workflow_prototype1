@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { clearLocalStorage, setupConsoleErrorCapture } from './utils/test-helpers';
+import { clearLocalStorage, setupConsoleErrorCapture, navigateToEditor } from './utils/test-helpers';
 
 test.describe('Block Operations', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should display seed workflow blocks', async ({ page }) => {

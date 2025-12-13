@@ -48,3 +48,12 @@ export async function waitForWorkflowSave(page: Page) {
     return data !== null;
   });
 }
+
+export async function navigateToEditor(page: Page) {
+  // From the workflow list page, click on the first workflow to open the editor
+  await page.goto('/');
+  const firstWorkflowCard = page.locator('[data-testid^="workflow-card-"]').first();
+  await firstWorkflowCard.click();
+  // Wait for navigation to editor
+  await page.waitForURL(/\/workflow\//);
+}

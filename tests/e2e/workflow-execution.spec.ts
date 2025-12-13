@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { clearLocalStorage, setupConsoleErrorCapture } from './utils/test-helpers';
+import { clearLocalStorage, setupConsoleErrorCapture, navigateToEditor } from './utils/test-helpers';
 
 test.describe('Workflow Execution', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should run workflow when clicking Run button', async ({ page }) => {

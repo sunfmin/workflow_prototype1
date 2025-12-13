@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import type { BlockType } from '../types/workflow';
 import type { ExecutionStatus } from '../types/execution';
 import { useWorkflow } from '../context/WorkflowContext';
@@ -9,7 +10,14 @@ import { Footer } from '../components/footer/Footer';
 import { executeWorkflow } from '../lib/workflow-executor';
 
 export default function WorkflowEditor() {
-  const { workflow, addBlock } = useWorkflow();
+  const { id } = useParams<{ id: string }>();
+  const { workflow, addBlock, switchWorkflow } = useWorkflow();
+
+  useEffect(() => {
+    if (id && workflow.id !== id) {
+      switchWorkflow(id);
+    }
+  }, [id, workflow.id, switchWorkflow]);
   const [draggedBlockType, setDraggedBlockType] = useState<BlockType | null>(null);
   const [executionStatus, setExecutionStatus] = useState<ExecutionStatus>('idle');
   const [activePanel, setActivePanel] = useState<'console' | 'variables' | 'problems' | null>(null);

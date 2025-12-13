@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { IfElseBlock as IfElseBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
@@ -10,7 +11,15 @@ interface IfElseBlockProps {
 }
 
 export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProps) {
-  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const [isHovered, setIsHovered] = useState(false);
+  const isSelected = selectedBlockId === block.id;
+  const showDropZones = isDragging || isHovered;
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    selectBlock(block.id);
+  };
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -52,8 +61,14 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
-      <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer z-10">
+    <div 
+      className="flex flex-col w-full max-w-2xl relative z-10" 
+      data-block-id={block.id}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleClick}
+    >
+      <div className={`bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : 'border-neutral-200 dark:border-neutral-700'} rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer z-10`}>
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-blue-100 dark:bg-blue-900/30">
             <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px]">alt_route</span>
@@ -98,7 +113,7 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && isDragging && (
+        {onDropToZone && showDropZones && (
           <DropZone parentId={`${block.id}:then`} onDrop={onDropToZone} label="Drop in Then" />
         )}
       </div>
@@ -131,7 +146,7 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && isDragging && (
+            {onDropToZone && showDropZones && (
               <DropZone parentId={`${block.id}:else`} onDrop={onDropToZone} label="Drop in Else" />
             )}
           </div>

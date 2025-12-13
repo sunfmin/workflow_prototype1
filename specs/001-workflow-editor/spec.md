@@ -107,19 +107,19 @@ A user wants to reorganize their workflow by moving blocks to different position
 
 ### User Story 8 - Manage Multiple Workflows (Priority: P2)
 
-A user wants to create, view, switch between, and delete multiple workflows. They can manage a collection of workflows from a workflow list.
+A user wants to create, view, switch between, and delete multiple workflows. They access a dedicated workflow list page to manage their collection of workflows, separate from the editor.
 
 **Why this priority**: Users need to work on multiple workflows and organize their work.
 
-**Independent Test**: Can be fully tested by creating a new workflow, switching to it, and verifying it loads correctly.
+**Independent Test**: Can be fully tested by navigating to the workflow list page, creating a new workflow, and verifying it appears in the list.
 
 **Acceptance Scenarios**:
 
-1. **Given** the workflow editor is open, **When** the user clicks "New Workflow", **Then** a new empty workflow is created and displayed
-2. **Given** multiple workflows exist, **When** the user opens the workflow list, **Then** all workflows are displayed with their names and last modified dates
-3. **Given** the workflow list is open, **When** the user clicks on a workflow, **Then** that workflow is loaded into the editor
-4. **Given** a workflow in the list, **When** the user clicks delete, **Then** the workflow is removed after confirmation
-5. **Given** a workflow is open, **When** the user renames it, **Then** the new name is saved and displayed
+1. **Given** the application is open, **When** the user navigates to the workflow list page, **Then** all saved workflows are displayed as cards with names and last modified dates
+2. **Given** the workflow list page is displayed, **When** the user clicks "New Workflow", **Then** a new empty workflow is created and the user is navigated to the editor
+3. **Given** the workflow list page is displayed, **When** the user clicks on a workflow card, **Then** that workflow is opened in the editor
+4. **Given** a workflow card in the list, **When** the user clicks the delete button, **Then** the workflow is removed after confirmation
+5. **Given** the workflow editor is open, **When** the user clicks the back/home button, **Then** they are navigated back to the workflow list page
 
 ---
 
@@ -135,6 +135,24 @@ A user wants to collapse complex nested blocks to reduce visual clutter and focu
 
 1. **Given** an expanded control block with nested content, **When** the user clicks the collapse button, **Then** the nested content is hidden and the block shows a collapsed state
 2. **Given** a collapsed block, **When** the user clicks the expand button, **Then** the nested content becomes visible again
+
+---
+
+### User Story 9 - Select and Interact with Blocks (Priority: P2)
+
+A user wants to select blocks by clicking on them to perform actions like viewing details, copying, or preparing for deletion. Drop zones appear when hovering over control blocks to indicate where new blocks can be added.
+
+**Why this priority**: Essential for intuitive block interaction and reduces visual clutter by showing drop zones only when relevant.
+
+**Independent Test**: Can be fully tested by clicking on a block and verifying it shows a selected state, and hovering over a control block to see drop zones appear.
+
+**Acceptance Scenarios**:
+
+1. **Given** a block on the canvas, **When** the user clicks on it, **Then** the block shows a selected state with a visual highlight
+2. **Given** a block is selected, **When** the user clicks elsewhere on the canvas, **Then** the block is deselected
+3. **Given** a control block on the canvas, **When** the user hovers over it, **Then** drop zones become visible inside the control structure
+4. **Given** a control block on the canvas, **When** the user moves the mouse away, **Then** drop zones are hidden to reduce visual clutter
+5. **Given** multiple blocks on the canvas, **When** the user clicks on a different block, **Then** the previous selection is cleared and the new block is selected
 
 ---
 
@@ -176,12 +194,16 @@ A user wants to collapse complex nested blocks to reduce visual clutter and focu
 - **FR-022**: System MUST display current cursor position (line, column) in the footer
 - **FR-023**: System MUST support drag-and-drop of blocks directly into control structure drop zones (If/Else branches, Try/Catch sections, Switch cases, For Each body)
 - **FR-024**: System MUST allow moving existing blocks by dragging them to new positions
-- **FR-025**: System MUST show visual drop zone indicators when dragging blocks
-- **FR-026**: System MUST support creating new workflows
-- **FR-027**: System MUST support listing all saved workflows
-- **FR-028**: System MUST support switching between workflows
-- **FR-029**: System MUST support deleting workflows with confirmation
+- **FR-025**: System MUST show visual drop zone indicators when hovering over control blocks or dragging blocks
+- **FR-026**: System MUST support creating new workflows from a dedicated workflow list page
+- **FR-027**: System MUST display a workflow list page showing all saved workflows as cards
+- **FR-028**: System MUST support navigating from workflow list to editor and back
+- **FR-029**: System MUST support deleting workflows with confirmation from the list page
 - **FR-030**: System MUST allow deleting blocks (including control blocks with nested content)
+- **FR-031**: System MUST support selecting blocks by clicking on them
+- **FR-032**: System MUST show a visual highlight on selected blocks
+- **FR-033**: System MUST show drop zones on hover over control blocks (not always visible)
+- **FR-034**: System MUST deselect blocks when clicking elsewhere on the canvas
 
 ### Key Entities
 

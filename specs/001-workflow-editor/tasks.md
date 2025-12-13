@@ -226,39 +226,67 @@
 
 ---
 
-## Phase 10: User Story 8 - Manage Multiple Workflows (Priority: P2)
+## Phase 10: User Story 8 - Manage Multiple Workflows (Separate Page)
 
-**Goal**: Users can create, view, switch between, and delete multiple workflows
+**Goal**: Users can manage workflows from a dedicated workflow list page, separate from the editor
 
-**Independent Test**: Create a new workflow, switch to it, verify it loads correctly
+**Independent Test**: Navigate to workflow list page, create a new workflow, verify navigation to editor
 
 ### E2E Tests for User Story 8
 
-- [x] T082 [P] [US8] E2E test for workflow list display in `tests/e2e/workflow-crud.spec.ts`
-- [x] T083 [P] [US8] E2E test for creating new workflow in `tests/e2e/workflow-crud.spec.ts`
-- [x] T084 [P] [US8] E2E test for switching workflows in `tests/e2e/workflow-crud.spec.ts`
-- [ ] T085 [P] [US8] E2E test for deleting workflow in `tests/e2e/workflow-crud.spec.ts`
+- [ ] T082 [P] [US8] E2E test for workflow list page display in `tests/e2e/workflow-list.spec.ts`
+- [ ] T083 [P] [US8] E2E test for creating new workflow from list page in `tests/e2e/workflow-list.spec.ts`
+- [ ] T084 [P] [US8] E2E test for navigating to editor from list in `tests/e2e/workflow-list.spec.ts`
+- [ ] T085 [P] [US8] E2E test for deleting workflow from list in `tests/e2e/workflow-list.spec.ts`
+- [ ] T086 [P] [US8] E2E test for back navigation from editor to list in `tests/e2e/workflow-list.spec.ts`
 
 ### Implementation for User Story 8
 
-- [x] T086 [US8] Add workflow list state to WorkflowContext
-- [x] T087 [US8] Implement createWorkflow, switchWorkflow, deleteWorkflow actions
-- [x] T088 [US8] Create WorkflowList component in `src/components/sidebar/WorkflowList.tsx`
-- [x] T089 [US8] Add workflow list dropdown to Sidebar header
-- [ ] T090 [US8] Add workflow rename functionality
-- [ ] T091 [US8] Prevent deletion of last workflow with user feedback
+- [ ] T087 [US8] Create WorkflowListPage component in `src/pages/WorkflowListPage.tsx`
+- [ ] T088 [US8] Create WorkflowCard component in `src/components/workflow/WorkflowCard.tsx`
+- [ ] T089 [US8] Add route for workflow list page (/) and editor page (/workflow/:id)
+- [ ] T090 [US8] Update App.tsx with React Router routes
+- [ ] T091 [US8] Add back/home button to editor header for navigation
+- [ ] T092 [US8] Remove workflow dropdown from sidebar (replaced by list page)
+- [ ] T093 [US8] Add workflow rename functionality on list page
 
-**Checkpoint**: User Story 8 complete - users can manage multiple workflows
+**Checkpoint**: User Story 8 complete - users can manage workflows from dedicated page
 
 ---
 
-## Phase 11: Polish & Cross-Cutting Concerns
+## Phase 11: User Story 9 - Select and Interact with Blocks (Priority: P2)
+
+**Goal**: Users can select blocks by clicking and see drop zones on hover
+
+**Independent Test**: Click on a block to select it, hover over control block to see drop zones
+
+### E2E Tests for User Story 9
+
+- [ ] T094 [P] [US9] E2E test for block selection on click in `tests/e2e/block-selection.spec.ts`
+- [ ] T095 [P] [US9] E2E test for block deselection in `tests/e2e/block-selection.spec.ts`
+- [ ] T096 [P] [US9] E2E test for drop zones on hover in `tests/e2e/block-selection.spec.ts`
+
+### Implementation for User Story 9
+
+- [ ] T097 [US9] Add selectedBlockId state to WorkflowContext
+- [ ] T098 [US9] Add selectBlock and deselectBlock actions
+- [ ] T099 [US9] Update block components to show selected state styling
+- [ ] T100 [US9] Add onClick handler to blocks for selection
+- [ ] T101 [US9] Add onMouseEnter/onMouseLeave to control blocks for hover drop zones
+- [ ] T102 [US9] Update drop zones to show on hover instead of always visible
+- [ ] T103 [US9] Add canvas click handler to deselect blocks
+
+**Checkpoint**: User Story 9 complete - users can select blocks and see drop zones on hover
+
+---
+
+## Phase 12: Polish & Cross-Cutting Concerns
 
 **Purpose**: Final improvements affecting multiple user stories
 
-- [ ] T092 [P] Add dark mode toggle and persist theme preference
-- [x] T093 [P] Add custom scrollbar styling matching design.html
-- [x] T094 [P] Add Material Symbols icons via Google Fonts
+- [ ] T104 [P] Add dark mode toggle and persist theme preference
+- [x] T105 [P] Add custom scrollbar styling matching design.html
+- [x] T106 [P] Add Material Symbols icons via Google Fonts
 - [x] T095 Verify all E2E tests pass with `pnpm test:e2e`
 - [x] T096 Run quickstart.md validation - verify setup steps work
 - [ ] T097 Final code cleanup and remove unused imports
@@ -330,7 +358,7 @@
 
 ## Summary
 
-- **Total Tasks**: 97
+- **Total Tasks**: 106
 - **Phase 1 (Setup)**: 6 tasks
 - **Phase 2 (Foundational)**: 11 tasks
 - **Phase 3 (US1)**: 14 tasks
@@ -340,8 +368,9 @@
 - **Phase 7 (US5)**: 8 tasks
 - **Phase 8 (US6)**: 5 tasks
 - **Phase 9 (US7 - Move Blocks)**: 8 tasks
-- **Phase 10 (US8 - Workflow CRUD)**: 10 tasks
-- **Phase 11 (Polish)**: 6 tasks
+- **Phase 10 (US8 - Workflow List Page)**: 12 tasks
+- **Phase 11 (US9 - Block Selection)**: 10 tasks
+- **Phase 12 (Polish)**: 6 tasks
 
 **MVP Scope**: Phases 1-4 (US1 + US2) = 39 tasks
-**Full Feature Scope**: Phases 1-11 = 97 tasks
+**Full Feature Scope**: Phases 1-12 = 106 tasks

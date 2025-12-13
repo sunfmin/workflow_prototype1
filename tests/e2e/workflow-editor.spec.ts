@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { clearLocalStorage, setupConsoleErrorCapture } from './utils/test-helpers';
+import { clearLocalStorage, setupConsoleErrorCapture, navigateToEditor } from './utils/test-helpers';
 
 test.describe('Workflow Editor', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await clearLocalStorage(page);
     await page.reload();
+    await navigateToEditor(page);
   });
 
   test('should display sidebar with block categories', async ({ page }) => {
