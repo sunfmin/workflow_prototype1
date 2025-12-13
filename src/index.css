@@ -19,14 +19,14 @@ body {
 
 .tree-line {
   background-color: #d4d4d4;
-  width: 2px;
+  width: 1px;
 }
 .dark .tree-line {
   background-color: #404040;
 }
 
 .indent-guide {
-  border-left: 2px solid #d4d4d4;
+  border-left: 1px solid #d4d4d4;
   width: 1px;
 }
 .dark .indent-guide {
@@ -34,7 +34,7 @@ body {
 }
 
 .connector-h {
-  height: 2px;
+  height: 1px;
   background-color: #d4d4d4;
 }
 .dark .connector-h {
@@ -42,7 +42,7 @@ body {
 }
 
 .connector-solid {
-  border-top: 2px solid #d4d4d4;
+  border-top: 1px solid #d4d4d4;
   height: 0;
 }
 .dark .connector-solid {

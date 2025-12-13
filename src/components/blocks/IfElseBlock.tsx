@@ -103,13 +103,13 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
       </div>
 
       {/* Then branch */}
-      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
-        <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-4 pr-4 py-3 gap-3">
+        <div className="absolute left-0 top-0 bottom-0 indent-guide"></div>
         <NestedInsertionZone parentId={block.id} section="then" position={0} />
         {block.thenBlocks.map((childBlock, index) => (
           <div key={childBlock.id} className="relative">
-            <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
-            <div className="absolute -left-4 top-4 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+            <div className="absolute -left-4 top-6 w-4 connector-solid"></div>
+            <div className="absolute -left-4 top-6 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-2 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
             <BlockRenderer block={childBlock} />
             <NestedInsertionZone parentId={block.id} section="then" position={index + 1} />
           </div>
@@ -119,11 +119,11 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
       {/* Else separator */}
       {block.hasElse && (
         <>
-          <div className="group/else bg-white dark:bg-[#1e1e1e] border-x border-neutral-200 dark:border-neutral-700 p-2 px-3 flex items-center justify-between">
+          <div className="group/else bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 p-2 px-3 flex items-center justify-between">
             <span className="text-xs font-bold text-blue-600 dark:text-blue-400">Else</span>
             <button
               onClick={() => updateBlock(block.id, { hasElse: false, elseBlocks: [] })}
-              className="opacity-0 group-hover/else:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-opacity"
+              className="opacity-0 group-hover/else:opacity-100 flex items-center justify-center w-6 h-4 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-opacity"
               title="Remove Else Block"
             >
               <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -131,13 +131,13 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
           </div>
 
           {/* Else branch */}
-          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
-            <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
+          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-4 pr-4 py-3 gap-3">
+            <div className="absolute left-0 top-0 bottom-0 indent-guide"></div>
             <NestedInsertionZone parentId={block.id} section="else" position={0} />
             {block.elseBlocks.map((childBlock, index) => (
               <div key={childBlock.id} className="relative">
-                <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
-                <div className="absolute -left-4 top-4 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+                <div className="absolute -left-4 top-6 w-4 connector-solid"></div>
+                <div className="absolute -left-4 top-6 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-2 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} />
                 <NestedInsertionZone parentId={block.id} section="else" position={index + 1} />
               </div>
