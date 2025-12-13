@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #141414;
+  --color-background-light: #f7f7f7;
+  --color-background-dark: #191919;
+  --font-family-display: "Plus Jakarta Sans", sans-serif;
+  --font-family-mono: "Noto Sans Mono", monospace;
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-display);
+}
+
+.tree-line {
+  background-color: #d4d4d4;
+  width: 2px;
+}
+.dark .tree-line {
+  background-color: #404040;
+}
+
+.indent-guide {
+  border-left: 2px solid #d4d4d4;
+  width: 1px;
+}
+.dark .indent-guide {
+  border-left-color: #525252;
+}
+
+.connector-h {
+  height: 2px;
+  background-color: #d4d4d4;
+}
+.dark .connector-h {
+  background-color: #404040;
+}
+
+.connector-solid {
+  border-top: 2px solid #d4d4d4;
+  height: 0;
+}
+.dark .connector-solid {
+  border-top-color: #525252;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 4px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #4b5563;
+}
