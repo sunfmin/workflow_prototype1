@@ -11,7 +11,14 @@ interface CanvasProps {
 
 export function Canvas({ draggedBlockType, onDropToZone }: CanvasProps) {
   const isDragging = draggedBlockType !== null;
-  const { workflow, addBlock } = useWorkflow();
+  const { workflow, addBlock, selectBlock } = useWorkflow();
+
+  const handleCanvasClick = (e: React.MouseEvent) => {
+    // Only deselect if clicking directly on canvas, not on a block
+    if (e.target === e.currentTarget || (e.target as HTMLElement).closest('[data-block-id]') === null) {
+      selectBlock(null);
+    }
+  };
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
   };
@@ -23,7 +30,7 @@ export function Canvas({ draggedBlockType, onDropToZone }: CanvasProps) {
   };
 
   return (
-    <main className="flex-1 overflow-auto relative p-10 custom-scrollbar z-10" data-testid="canvas">
+    <main onClick={handleCanvasClick} className="flex-1 overflow-auto relative p-10 custom-scrollbar z-10" data-testid="canvas">
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]"
         style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}

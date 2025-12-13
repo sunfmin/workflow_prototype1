@@ -291,6 +291,35 @@ function historyReducer(state: ActionHistory, action: WorkflowAction): ActionHis
       };
     }
     
+    case 'MOVE_BLOCK': {
+      const { id, targetParentId, position } = action.payload;
+      const blockToMove = findBlock(state.present.workflow.blocks, id);
+      if (!blockToMove) return state;
+      
+      // Remove block from current position
+      let newBlocks = deleteBlockFromList(state.present.workflow.blocks, id);
+      
+      // Add block to new position
+      if (targetParentId) {
+        newBlocks = addBlockToParent(newBlocks, blockToMove, targetParentId, position);
+      } else {
+        // Add to top level at position
+        newBlocks = [...newBlocks.slice(0, position), blockToMove, ...newBlocks.slice(position)];
+      }
+      
+      const newWorkflow = {
+        ...state.present.workflow,
+        blocks: newBlocks,
+        updatedAt: now,
+      };
+      
+      return {
+        past: [...state.past.slice(-MAX_HISTORY + 1), state.present],
+        present: { workflow: newWorkflow, timestamp: now },
+        future: [],
+      };
+    }
+    
     case 'TOGGLE_COLLAPSE': {
       const newWorkflow = {
         ...state.present.workflow,

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ForEachBlock as ForEachBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
@@ -10,7 +11,15 @@ interface ForEachBlockProps {
 }
 
 export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockProps) {
-  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const [isHovered, setIsHovered] = useState(false);
+  const isSelected = selectedBlockId === block.id;
+  const showDropZones = isDragging || isHovered;
+
+  const handleBlockClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    selectBlock(block.id);
+  };
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -78,7 +87,7 @@ export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockPr
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && isDragging && (
+        {onDropToZone && showDropZones && (
           <DropZone parentId={block.id} onDrop={onDropToZone} label="Drop in Loop" />
         )}
       </div>

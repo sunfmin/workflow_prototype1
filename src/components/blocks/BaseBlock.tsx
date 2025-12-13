@@ -7,6 +7,8 @@ interface BaseBlockProps {
   block: Block;
   children?: ReactNode;
   onClick?: () => void;
+  onDragStart?: (blockId: string) => void;
+  onDragEnd?: () => void;
 }
 
 const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg: string; iconText: string }> = {
@@ -48,7 +50,7 @@ const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg
   },
 };
 
-export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
+export function BaseBlock({ block, children, onClick, onDragStart, onDragEnd }: BaseBlockProps) {
   const { deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const definition = BLOCK_DEFINITIONS[block.type];
   const colors = colorClasses[definition.color] || colorClasses.blue;
@@ -65,12 +67,21 @@ export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
     deleteBlock(block.id);
   };
 
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData('blockId', block.id);
+    e.dataTransfer.effectAllowed = 'move';
+    onDragStart?.(block.id);
+  };
+
   return (
     <div
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
       onClick={handleClick}
       data-testid={`block-${block.id}`}
       data-block-id={block.id}
-      className={`group/base bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10`}
+      className={`group/base bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-grab active:cursor-grabbing relative z-10`}
     >
       <span className={`material-symbols-outlined ${colors.iconText} text-[20px]`}>
         {definition.icon}

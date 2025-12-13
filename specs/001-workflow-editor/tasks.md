@@ -216,11 +216,11 @@
 
 ### Implementation for User Story 7
 
-- [ ] T077 [US7] Make existing blocks draggable with drag handle
-- [ ] T078 [US7] Add insertion drop zones between blocks (show only when dragging)
-- [ ] T079 [US7] Implement moveBlock action in WorkflowContext to handle position changes
+- [x] T077 [US7] Make existing blocks draggable with drag handle
+- [x] T078 [US7] Add insertion drop zones between blocks (show only when dragging)
+- [x] T079 [US7] Implement moveBlock action in WorkflowContext to handle position changes
 - [ ] T080 [US7] Add visual drag preview when moving blocks
-- [ ] T081 [US7] Hide drop zones when not actively dragging to reduce visual noise
+- [x] T081 [US7] Hide drop zones when not actively dragging to reduce visual noise
 
 **Checkpoint**: User Story 7 complete - users can reorganize workflow blocks
 
@@ -234,20 +234,20 @@
 
 ### E2E Tests for User Story 8
 
-- [ ] T082 [P] [US8] E2E test for workflow list page display in `tests/e2e/workflow-list.spec.ts`
-- [ ] T083 [P] [US8] E2E test for creating new workflow from list page in `tests/e2e/workflow-list.spec.ts`
-- [ ] T084 [P] [US8] E2E test for navigating to editor from list in `tests/e2e/workflow-list.spec.ts`
-- [ ] T085 [P] [US8] E2E test for deleting workflow from list in `tests/e2e/workflow-list.spec.ts`
-- [ ] T086 [P] [US8] E2E test for back navigation from editor to list in `tests/e2e/workflow-list.spec.ts`
+- [x] T082 [P] [US8] E2E test for workflow list page display in `tests/e2e/workflow-crud.spec.ts`
+- [x] T083 [P] [US8] E2E test for creating new workflow from list page in `tests/e2e/workflow-crud.spec.ts`
+- [x] T084 [P] [US8] E2E test for navigating to editor from list in `tests/e2e/workflow-crud.spec.ts`
+- [ ] T085 [P] [US8] E2E test for deleting workflow from list in `tests/e2e/workflow-crud.spec.ts`
+- [x] T086 [P] [US8] E2E test for back navigation from editor to list in `tests/e2e/workflow-crud.spec.ts`
 
 ### Implementation for User Story 8
 
-- [ ] T087 [US8] Create WorkflowListPage component in `src/pages/WorkflowListPage.tsx`
-- [ ] T088 [US8] Create WorkflowCard component in `src/components/workflow/WorkflowCard.tsx`
-- [ ] T089 [US8] Add route for workflow list page (/) and editor page (/workflow/:id)
-- [ ] T090 [US8] Update App.tsx with React Router routes
-- [ ] T091 [US8] Add back/home button to editor header for navigation
-- [ ] T092 [US8] Remove workflow dropdown from sidebar (replaced by list page)
+- [x] T087 [US8] Create WorkflowListPage component in `src/pages/WorkflowListPage.tsx`
+- [x] T088 [US8] Create WorkflowCard component in `src/components/workflow/WorkflowCard.tsx`
+- [x] T089 [US8] Add route for workflow list page (/) and editor page (/workflow/:id)
+- [x] T090 [US8] Update App.tsx with React Router routes
+- [x] T091 [US8] Add back/home button to editor header for navigation
+- [x] T092 [US8] Remove workflow dropdown from sidebar (replaced by list page)
 - [ ] T093 [US8] Add workflow rename functionality on list page
 
 **Checkpoint**: User Story 8 complete - users can manage workflows from dedicated page
@@ -264,17 +264,17 @@
 
 - [ ] T094 [P] [US9] E2E test for block selection on click in `tests/e2e/block-selection.spec.ts`
 - [ ] T095 [P] [US9] E2E test for block deselection in `tests/e2e/block-selection.spec.ts`
-- [ ] T096 [P] [US9] E2E test for drop zones on hover in `tests/e2e/block-selection.spec.ts`
+- [x] T096 [P] [US9] E2E test for drop zones on hover in `tests/e2e/drag-drop.spec.ts`
 
 ### Implementation for User Story 9
 
-- [ ] T097 [US9] Add selectedBlockId state to WorkflowContext
-- [ ] T098 [US9] Add selectBlock and deselectBlock actions
-- [ ] T099 [US9] Update block components to show selected state styling
-- [ ] T100 [US9] Add onClick handler to blocks for selection
-- [ ] T101 [US9] Add onMouseEnter/onMouseLeave to control blocks for hover drop zones
-- [ ] T102 [US9] Update drop zones to show on hover instead of always visible
-- [ ] T103 [US9] Add canvas click handler to deselect blocks
+- [x] T097 [US9] Add selectedBlockId state to WorkflowContext
+- [x] T098 [US9] Add selectBlock and deselectBlock actions
+- [x] T099 [US9] Update block components to show selected state styling
+- [x] T100 [US9] Add onClick handler to blocks for selection
+- [x] T101 [US9] Add onMouseEnter/onMouseLeave to control blocks for hover drop zones
+- [x] T102 [US9] Update drop zones to show on hover instead of always visible
+- [x] T103 [US9] Add canvas click handler to deselect blocks
 
 **Checkpoint**: User Story 9 complete - users can select blocks and see drop zones on hover
 

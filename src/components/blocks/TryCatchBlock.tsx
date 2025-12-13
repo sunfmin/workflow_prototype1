@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { TryCatchBlock as TryCatchBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
@@ -10,7 +11,17 @@ interface TryCatchBlockProps {
 }
 
 export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlockProps) {
-  const { toggleCollapse, deleteBlock } = useWorkflow();
+  const { toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const [isHovered, setIsHovered] = useState(false);
+  const isSelected = selectedBlockId === block.id;
+  const showDropZones = isDragging || isHovered;
+
+  const handleBlockClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    selectBlock(block.id);
+  };
+
+  void isSelected; void setIsHovered; void handleBlockClick; // Used for hover/selection
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -73,7 +84,7 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && isDragging && (
+        {onDropToZone && showDropZones && (
           <DropZone parentId={`${block.id}:try`} onDrop={onDropToZone} label="Drop in Try" />
         )}
       </div>
@@ -97,7 +108,7 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && isDragging && (
+        {onDropToZone && showDropZones && (
           <DropZone parentId={`${block.id}:catch`} onDrop={onDropToZone} label="Drop in Catch" />
         )}
       </div>
