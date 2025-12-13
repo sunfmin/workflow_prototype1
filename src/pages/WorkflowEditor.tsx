@@ -11,7 +11,7 @@ import { executeWorkflow } from '../lib/workflow-executor';
 
 export default function WorkflowEditor() {
   const { id } = useParams<{ id: string }>();
-  const { workflow, switchWorkflow, moveMode, enterAddMode, exitMoveMode } = useWorkflow();
+  const { workflow, switchWorkflow, moveMode, enterAddMode, enterMoveMode, exitMoveMode, selectedBlockId } = useWorkflow();
 
   useEffect(() => {
     if (id && workflow.id !== id) {
@@ -33,16 +33,30 @@ export default function WorkflowEditor() {
     }
   };
 
-  // Handle Escape key to cancel move mode
+  // Handle keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Escape cancels move mode
       if (e.key === 'Escape' && moveMode.active) {
         exitMoveMode();
+        return;
+      }
+      
+      // M key enters move mode for selected block
+      if (e.key === 'm' || e.key === 'M') {
+        // Don't trigger if typing in an input
+        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+          return;
+        }
+        if (selectedBlockId && !moveMode.active) {
+          e.preventDefault();
+          enterMoveMode(selectedBlockId);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [moveMode.active, exitMoveMode]);
+  }, [moveMode.active, exitMoveMode, selectedBlockId, enterMoveMode]);
 
   const handleRun = async () => {
     setExecutionStatus('running');

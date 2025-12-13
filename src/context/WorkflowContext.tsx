@@ -181,7 +181,7 @@ function addBlockToParent(blocks: Block[], newBlock: Block, parentId: string, po
           return { ...block, catchBlocks: newCatchBlocks };
         }
       }
-      if ('blocks' in block && !section) {
+      if ('blocks' in block && (!section || section === 'body')) {
         const newBlocks = [...block.blocks];
         newBlocks.splice(position ?? newBlocks.length, 0, newBlock);
         return { ...block, blocks: newBlocks };

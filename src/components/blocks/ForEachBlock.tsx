@@ -1,6 +1,7 @@
 import type { ForEachBlock as ForEachBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
+import { NestedInsertionZone } from './NestedInsertionZone';
 
 interface ForEachBlockProps {
   block: ForEachBlockType;
@@ -84,11 +85,13 @@ export function ForEachBlock({ block }: ForEachBlockProps) {
 
       <div className="relative flex flex-col bg-white/50 dark:bg-neutral-800/30 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
         <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
-        {block.blocks.map((childBlock) => (
+        <NestedInsertionZone parentId={block.id} section="body" position={0} />
+        {block.blocks.map((childBlock, index) => (
           <div key={childBlock.id} className="relative">
             <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
             <div className="absolute -left-4 top-4 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-white dark:ring-neutral-800 z-10"></div>
             <BlockRenderer block={childBlock} />
+            <NestedInsertionZone parentId={block.id} section="body" position={index + 1} />
           </div>
         ))}
       </div>

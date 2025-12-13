@@ -82,7 +82,7 @@ export function Canvas() {
         {/* Insertion point before first block */}
         {moveMode.active && (
           <div 
-            className="ml-8 h-6 flex items-center cursor-pointer"
+            className="ml-8 h-4 flex items-center cursor-pointer hover:h-6 transition-all"
             onMouseEnter={() => handleInsertionHover(0)}
             onMouseLeave={handleInsertionLeave}
             onClick={(e) => { e.stopPropagation(); handleInsertionClick(0); }}
@@ -115,7 +115,7 @@ export function Canvas() {
             {/* Insertion point after each block */}
             {moveMode.active && (
               <div 
-                className="ml-8 h-6 flex items-center cursor-pointer"
+                className="ml-8 h-4 flex items-center cursor-pointer hover:h-6 transition-all"
                 onMouseEnter={() => handleInsertionHover(index + 1)}
                 onMouseLeave={handleInsertionLeave}
                 onClick={(e) => { e.stopPropagation(); handleInsertionClick(index + 1); }}

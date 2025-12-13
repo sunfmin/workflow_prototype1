@@ -110,12 +110,82 @@ test.describe('Move Mode - Block Movement', () => {
   });
 });
 
+test.describe('Move Mode - Keyboard Shortcuts', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await navigateToEditor(page);
+    await page.waitForSelector('[data-testid="canvas"]');
+  });
+
+  test('US6-AS1: M key enters move mode for selected block', async ({ page }) => {
+    // Given: a block is selected
+    const blocks = page.locator('[data-block-id]');
+    const firstBlock = blocks.first();
+    await expect(firstBlock).toBeVisible();
+    
+    // Select the block by clicking it
+    await firstBlock.click();
+    
+    // When: I press the M key
+    await page.keyboard.press('m');
+    
+    // Then: move mode is active (insertion zones appear)
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await expect(insertionZone).toBeVisible();
+  });
+
+  test('US3-AS1: Escape key cancels move mode', async ({ page }) => {
+    // Given: move mode is active
+    const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
+    await setVariableItem.click();
+    
+    // Verify add mode is active
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await expect(insertionZone).toBeVisible();
+    
+    // When: I press Escape
+    await page.keyboard.press('Escape');
+    
+    // Then: move mode exits (insertion zones disappear)
+    await expect(insertionZone).not.toBeVisible();
+  });
+});
+
 test.describe('Move Mode - Control Structures', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => localStorage.clear());
     await navigateToEditor(page);
     await page.waitForSelector('[data-testid="canvas"]');
+  });
+
+  test('US5-AS2: Add block into If/Else Then branch', async ({ page }) => {
+    // First add an If/Else block
+    const ifElseItem = page.locator('[data-testid="block-item-if-else"]');
+    await ifElseItem.click();
+    const topInsertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await topInsertionZone.click();
+    
+    // Verify If/Else block was added
+    const ifElseBlock = page.locator('[data-block-id]').filter({ hasText: 'If' }).first();
+    await expect(ifElseBlock).toBeVisible();
+    
+    // Get the If/Else block's ID
+    const blockId = await ifElseBlock.getAttribute('data-block-id');
+    
+    // Now add a Print block into the Then branch
+    const printItem = page.locator('[data-testid="block-item-print"]');
+    await printItem.click();
+    
+    // Click on the nested insertion zone in the Then branch
+    const nestedInsertionZone = page.locator(`[data-testid="insertion-zone-${blockId}-then-0"]`);
+    await expect(nestedInsertionZone).toBeVisible();
+    await nestedInsertionZone.click();
+    
+    // Verify Print block was added inside the If/Else
+    const printBlock = ifElseBlock.locator('[data-block-id]').filter({ hasText: 'Print' });
+    await expect(printBlock).toBeVisible();
   });
 
   test('US5-AS1: Control structure displays with nested containers', async ({ page }) => {

@@ -1,6 +1,7 @@
 import type { SwitchBlock as SwitchBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
+import { NestedInsertionZone } from './NestedInsertionZone';
 import { v4 as uuidv4 } from 'uuid';
 
 interface SwitchBlockProps {
@@ -115,11 +116,13 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
           </div>
           <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
             <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
-            {switchCase.blocks.map((childBlock) => (
+            <NestedInsertionZone parentId={block.id} section={`case:${switchCase.id}`} position={0} />
+            {switchCase.blocks.map((childBlock, index) => (
               <div key={childBlock.id} className="relative">
                 <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
                 <div className="absolute -left-4 top-4 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} />
+                <NestedInsertionZone parentId={block.id} section={`case:${switchCase.id}`} position={index + 1} />
               </div>
             ))}
           </div>
@@ -144,11 +147,13 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
           </div>
           <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
             <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
-            {block.defaultBlocks.map((childBlock) => (
+            <NestedInsertionZone parentId={block.id} section="default" position={0} />
+            {block.defaultBlocks.map((childBlock, index) => (
               <div key={childBlock.id} className="relative">
                 <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
                 <div className="absolute -left-4 top-4 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} />
+                <NestedInsertionZone parentId={block.id} section="default" position={index + 1} />
               </div>
             ))}
           </div>
