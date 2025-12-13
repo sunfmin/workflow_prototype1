@@ -7,27 +7,37 @@ interface ForEachBlockProps {
 }
 
 export function ForEachBlock({ block }: ForEachBlockProps) {
-  const { updateBlock, toggleCollapse } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteBlock(block.id);
+  };
 
   if (block.collapsed) {
     return (
-      <div className="flex flex-col w-full max-w-2xl relative z-10">
+      <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
         <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-purple-400 dark:hover:border-purple-500 transition-colors cursor-pointer">
           <div className="flex items-center gap-3">
             <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px]">repeat</span>
             <span className="font-bold text-purple-600 dark:text-purple-400">For Each</span>
             <span className="text-neutral-500">(collapsed)</span>
           </div>
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-purple-500">
-            <span className="material-symbols-outlined text-[18px]">add</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-purple-500">
+              <span className="material-symbols-outlined text-[18px]">add</span>
+            </button>
+            <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+              <span className="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full" data-block-id={block.id}>
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between hover:border-purple-400 transition-colors">
         <div className="flex items-center gap-3">
           <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[18px]">repeat</span>
@@ -46,9 +56,14 @@ export function ForEachBlock({ block }: ForEachBlockProps) {
             />
           </div>
         </div>
-        <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-purple-500">
-          <span className="material-symbols-outlined text-[18px]">remove</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-purple-500">
+            <span className="material-symbols-outlined text-[18px]">remove</span>
+          </button>
+          <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
       </div>
 
       <div className="relative flex flex-col bg-white/50 dark:bg-neutral-800/30 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-2 py-3 gap-3">

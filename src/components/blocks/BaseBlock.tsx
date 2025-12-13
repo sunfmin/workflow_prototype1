@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Block } from '../../types/workflow';
 import { BLOCK_DEFINITIONS } from '../../lib/block-definitions';
+import { useWorkflow } from '../../context/WorkflowContext';
 
 interface BaseBlockProps {
   block: Block;
@@ -48,20 +49,34 @@ const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg
 };
 
 export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
+  const { deleteBlock } = useWorkflow();
   const definition = BLOCK_DEFINITIONS[block.type];
   const colors = colorClasses[definition.color] || colorClasses.blue;
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteBlock(block.id);
+  };
 
   return (
     <div
       onClick={onClick}
       data-testid={`block-${block.id}`}
       data-block-id={block.id}
-      className={`bg-white dark:bg-[#1e1e1e] border ${colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10`}
+      className={`group/base bg-white dark:bg-[#1e1e1e] border ${colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10`}
     >
       <span className={`material-symbols-outlined ${colors.iconText} text-[20px]`}>
         {definition.icon}
       </span>
       {children}
+      <button
+        onClick={handleDelete}
+        data-testid="delete-block-button"
+        className="ml-2 opacity-0 group-hover/base:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-all"
+        title="Delete block"
+      >
+        <span className="material-symbols-outlined text-[16px]">close</span>
+      </button>
     </div>
   );
 }

@@ -7,7 +7,12 @@ interface IfElseBlockProps {
 }
 
 export function IfElseBlock({ block }: IfElseBlockProps) {
-  const { updateBlock, toggleCollapse } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteBlock(block.id);
+  };
 
   if (block.collapsed) {
     return (
@@ -22,19 +27,29 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
               <span className="text-neutral-500">(collapsed)</span>
             </div>
           </div>
-          <button
-            onClick={() => toggleCollapse(block.id)}
-            className="text-neutral-400 hover:text-blue-500"
-          >
-            <span className="material-symbols-outlined text-[18px]">add</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => toggleCollapse(block.id)}
+              className="text-neutral-400 hover:text-blue-500"
+            >
+              <span className="material-symbols-outlined text-[18px]">add</span>
+            </button>
+            <button
+              onClick={handleDelete}
+              data-testid="delete-block-button"
+              className="text-neutral-400 hover:text-rose-600"
+              title="Delete block"
+            >
+              <span className="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10">
+    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer z-10">
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-blue-100 dark:bg-blue-900/30">
@@ -52,12 +67,22 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
             />
           </div>
         </div>
-        <button
-          onClick={() => toggleCollapse(block.id)}
-          className="text-neutral-400 hover:text-blue-500"
-        >
-          <span className="material-symbols-outlined text-[18px]">remove</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => toggleCollapse(block.id)}
+            className="text-neutral-400 hover:text-blue-500"
+          >
+            <span className="material-symbols-outlined text-[18px]">remove</span>
+          </button>
+          <button
+            onClick={handleDelete}
+            data-testid="delete-block-button"
+            className="text-neutral-400 hover:text-rose-600"
+            title="Delete block"
+          >
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
       </div>
 
       {/* Then branch */}

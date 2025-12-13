@@ -7,11 +7,16 @@ interface TryCatchBlockProps {
 }
 
 export function TryCatchBlock({ block }: TryCatchBlockProps) {
-  const { toggleCollapse } = useWorkflow();
+  const { toggleCollapse, deleteBlock } = useWorkflow();
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteBlock(block.id);
+  };
 
   if (block.collapsed) {
     return (
-      <div className="flex flex-col w-full max-w-2xl relative z-10">
+      <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
         <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer">
           <div className="flex items-center gap-3">
             <div className="p-1 rounded bg-rose-100 dark:bg-rose-900/30">
@@ -20,16 +25,21 @@ export function TryCatchBlock({ block }: TryCatchBlockProps) {
             <span className="font-bold text-rose-600 dark:text-rose-400">Try</span>
             <span className="text-neutral-500">(collapsed)</span>
           </div>
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-rose-500">
-            <span className="material-symbols-outlined text-[18px]">add</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-rose-500">
+              <span className="material-symbols-outlined text-[18px]">add</span>
+            </button>
+            <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+              <span className="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10">
+    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer z-10">
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-rose-100 dark:bg-rose-900/30">
@@ -40,9 +50,14 @@ export function TryCatchBlock({ block }: TryCatchBlockProps) {
             <span className="text-neutral-500 font-normal ml-2 text-xs">Execute potentially unsafe code</span>
           </div>
         </div>
-        <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-rose-500">
-          <span className="material-symbols-outlined text-[18px]">remove</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-rose-500">
+            <span className="material-symbols-outlined text-[18px]">remove</span>
+          </button>
+          <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
       </div>
 
       {/* Try block */}

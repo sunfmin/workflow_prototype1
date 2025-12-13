@@ -8,7 +8,12 @@ interface SwitchBlockProps {
 }
 
 export function SwitchBlock({ block }: SwitchBlockProps) {
-  const { updateBlock, toggleCollapse } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteBlock(block.id);
+  };
 
   const addCase = () => {
     const newCase = { id: uuidv4(), value: 'value', blocks: [] };
@@ -21,7 +26,7 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
 
   if (block.collapsed) {
     return (
-      <div className="flex flex-col w-full max-w-2xl relative z-10">
+      <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
         <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-amber-400 dark:hover:border-amber-500 transition-colors cursor-pointer">
           <div className="flex items-center gap-3">
             <div className="p-1 rounded bg-amber-100 dark:bg-amber-900/30">
@@ -30,16 +35,21 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
             <span className="font-bold text-amber-600 dark:text-amber-400">Switch</span>
             <span className="text-neutral-500">(collapsed)</span>
           </div>
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-amber-500">
-            <span className="material-symbols-outlined text-[18px]">add</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-amber-500">
+              <span className="material-symbols-outlined text-[18px]">add</span>
+            </button>
+            <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+              <span className="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10">
+    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-amber-400 dark:hover:border-amber-500 transition-colors cursor-pointer z-20">
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-amber-100 dark:bg-amber-900/30">
@@ -64,6 +74,9 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
           </button>
           <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-amber-500">
             <span className="material-symbols-outlined text-[18px]">remove</span>
+          </button>
+          <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
+            <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
       </div>
