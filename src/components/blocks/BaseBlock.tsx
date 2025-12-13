@@ -93,7 +93,7 @@ export function BaseBlock({ block, children, onClick, onDragStart, onDragEnd }: 
         className="ml-2 opacity-0 group-hover/base:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-all"
         title="Delete block"
       >
-        <span className="material-symbols-outlined text-[16px]">close</span>
+        <span className="material-symbols-outlined text-[16px]">delete</span>
       </button>
     </div>
   );

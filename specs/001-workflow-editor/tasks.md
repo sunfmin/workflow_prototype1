@@ -300,13 +300,17 @@
 - [x] T111 Add +/- collapse button to left guide line in Canvas.tsx
 - [x] T112 Style guide line collapse button to match design (circular, positioned on tree line)
 - [x] T113 Wire guide line button click to toggleCollapse action
-- [x] T114 Standardize indentation width: use same pl-X value for all nesting levels
-- [x] T115 Update IfElseBlock indentation to match outer canvas indentation
-- [x] T116 Update SwitchBlock indentation to match outer canvas indentation
-- [x] T117 Update ForEachBlock indentation to match outer canvas indentation
-- [x] T118 Update TryCatchBlock indentation to match outer canvas indentation
+- [x] T114 Use compact indentation width (pl-12) for all nesting levels
+- [x] T115 Update IfElseBlock indentation to use compact width
+- [x] T116 Update SwitchBlock indentation to use compact width
+- [x] T117 Update ForEachBlock indentation to use compact width
+- [x] T118 Update TryCatchBlock indentation to use compact width
+- [x] T119 Create InsertionDropZone component for block repositioning
+- [x] T120 Add InsertionDropZone between blocks in Canvas.tsx
+- [x] T121 Wire InsertionDropZone to moveBlock action
+- [x] T122 Unify delete icon to trash can (delete) for all block types
 
-**Checkpoint**: Guide line controls complete - fold/unfold on guide line, consistent indentation
+**Checkpoint**: Guide line controls complete - fold/unfold on guide line, compact indentation, block moving works
 
 ---
 
@@ -314,12 +318,12 @@
 
 **Purpose**: Final improvements affecting multiple user stories
 
-- [ ] T119 [P] Add dark mode toggle and persist theme preference
-- [x] T120 [P] Add custom scrollbar styling matching design.html
-- [x] T121 [P] Add Material Symbols icons via Google Fonts
-- [x] T122 Verify all E2E tests pass with `pnpm test:e2e`
-- [x] T123 Run quickstart.md validation - verify setup steps work
-- [ ] T124 Final code cleanup and remove unused imports
+- [ ] T123 [P] Add dark mode toggle and persist theme preference
+- [x] T124 [P] Add custom scrollbar styling matching design.html
+- [x] T125 [P] Add Material Symbols icons via Google Fonts
+- [x] T126 Verify all E2E tests pass with `pnpm test:e2e`
+- [x] T127 Run quickstart.md validation - verify setup steps work
+- [ ] T128 Final code cleanup and remove unused imports
 
 ---
 
@@ -388,7 +392,7 @@
 
 ## Summary
 
-- **Total Tasks**: 124
+- **Total Tasks**: 128
 - **Phase 1 (Setup)**: 6 tasks
 - **Phase 2 (Foundational)**: 11 tasks
 - **Phase 3 (US1)**: 14 tasks
@@ -400,8 +404,8 @@
 - **Phase 9 (US7 - Move Blocks)**: 11 tasks
 - **Phase 10 (US8 - Workflow List Page)**: 12 tasks
 - **Phase 11 (US9 - Block Selection)**: 10 tasks
-- **Phase 12 (Guide Line Controls)**: 12 tasks
+- **Phase 12 (Guide Line Controls)**: 16 tasks
 - **Phase 13 (Polish)**: 6 tasks
 
 **MVP Scope**: Phases 1-4 (US1 + US2) = 39 tasks
-**Full Feature Scope**: Phases 1-13 = 124 tasks
+**Full Feature Scope**: Phases 1-13 = 128 tasks

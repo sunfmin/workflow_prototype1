@@ -210,7 +210,9 @@ A user wants to select blocks by clicking on them to perform actions like viewin
 - **FR-034**: System MUST deselect blocks when clicking elsewhere on the canvas
 - **FR-035**: System MUST support moving nested control blocks (e.g., If/Else) into other control structures
 - **FR-036**: System MUST display collapse/expand controls (+/-) on the left guide line, not on block headers
-- **FR-037**: System MUST use consistent indentation width for all nesting levels (outer and inner guide lines same width)
+- **FR-037**: System MUST use compact indentation width for all nesting levels to reduce horizontal space usage
+- **FR-038**: System MUST show insertion drop zones between blocks when dragging to allow repositioning
+- **FR-039**: System MUST use a unified trash can (delete) icon for all block delete buttons
 
 ### Key Entities
 

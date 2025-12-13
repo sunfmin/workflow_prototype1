@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { IfElseBlock as IfElseBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
-import { BlockRenderer } from './BlockRenderer';
+import { NestedBlockWrapper } from './NestedBlockWrapper';
 import { DropZone } from './DropZone';
 
 interface IfElseBlockProps {
@@ -73,7 +73,7 @@ export function IfElseBlock({ block, onDropToZone, isDragging, onDragStart, onDr
       draggable
       onDragStart={handleDragStart}
       onDragEnd={onDragEnd}
-      className="flex flex-col w-full max-w-2xl relative z-10 cursor-grab active:cursor-grabbing" 
+      className="flex flex-col w-full max-w-2xl relative z-10 cursor-grab active:cursor-grabbing group/ifelse" 
       data-block-id={block.id}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -100,23 +100,25 @@ export function IfElseBlock({ block, onDropToZone, isDragging, onDragStart, onDr
           <button
             onClick={handleDelete}
             data-testid="delete-block-button"
-            className="text-neutral-400 hover:text-rose-600"
+            className="opacity-0 group-hover/ifelse:opacity-100 text-neutral-400 hover:text-rose-600 transition-opacity"
             title="Delete block"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <span className="material-symbols-outlined text-[18px]">delete</span>
           </button>
         </div>
       </div>
 
       {/* Then branch */}
-      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-5">
-        <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
+        <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
         {block.thenBlocks.map((childBlock) => (
-          <div key={childBlock.id} className="relative group/nested">
-            <div className="absolute -left-12 top-6 w-12 connector-solid"></div>
-            <div className="absolute -left-12 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
-          </div>
+          <NestedBlockWrapper 
+            key={childBlock.id} 
+            block={childBlock} 
+            onDropToZone={onDropToZone} 
+            isDragging={isDragging}
+            ringColor="ring-neutral-50 dark:ring-neutral-900"
+          />
         ))}
         {onDropToZone && showDropZones && (
           <DropZone parentId={`${block.id}:then`} onDrop={onDropToZone} label="Drop in Then" />
@@ -142,14 +144,16 @@ export function IfElseBlock({ block, onDropToZone, isDragging, onDragStart, onDr
           </div>
 
           {/* Else branch */}
-          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-4">
-            <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
+          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-4 py-3 gap-3">
+            <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
             {block.elseBlocks.map((childBlock) => (
-              <div key={childBlock.id} className="relative group/nested">
-                <div className="absolute -left-12 top-5 w-12 connector-solid"></div>
-                <div className="absolute -left-12 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
-              </div>
+              <NestedBlockWrapper 
+                key={childBlock.id} 
+                block={childBlock} 
+                onDropToZone={onDropToZone} 
+                isDragging={isDragging}
+                ringColor="ring-neutral-50 dark:ring-neutral-900"
+              />
             ))}
             {onDropToZone && showDropZones && (
               <DropZone parentId={`${block.id}:else`} onDrop={onDropToZone} label="Drop in Else" />
