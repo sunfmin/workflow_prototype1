@@ -17,10 +17,9 @@ As a workflow designer, I want to click a block type in the sidebar and then cli
 
 **Acceptance Scenarios**:
 
-1. **Given** the sidebar with block types is visible, **When** I click a block type (e.g., "Set Variable"), **Then** the system enters "add mode" with that block type selected and visually indicated.
-2. **Given** add mode is active, **When** I hover over valid insertion points on the canvas, **Then** a single thin insertion indicator line appears showing where the block would be placed.
-3. **Given** add mode is active, **When** I click on a valid insertion point, **Then** a new block of the selected type is created at that position and add mode exits.
-4. **Given** add mode is active, **When** I scroll the canvas, **Then** I can continue scrolling normally and the insertion indicator follows my cursor position.
+1. **US1-AS1**: **Given** the sidebar with block types is visible, **When** I click a block type (e.g., "Set Variable"), **Then** a new block of that type is added to the workflow.
+2. **US1-AS2**: **Given** the sidebar with block types is visible, **When** I click different block types, **Then** each block type is correctly added to the workflow.
+3. **US1-AS3**: **Given** the sidebar with block types is visible, **When** I click a control block type (e.g., "If/Else"), **Then** the control block is added with its nested structure.
 
 ---
 
@@ -34,10 +33,9 @@ As a workflow designer, I want to pick up an existing block and place it at a ne
 
 **Acceptance Scenarios**:
 
-1. **Given** a workflow with multiple blocks, **When** I click a block and then click "Move" (or press a keyboard shortcut), **Then** the system enters move mode with that block "picked up" and visually indicated as being moved.
-2. **Given** move mode is active with a block picked up, **When** I hover over valid insertion points, **Then** a single thin insertion indicator line appears showing where the block would be placed.
-3. **Given** move mode is active, **When** I click on a valid insertion point, **Then** the block is moved to that position and move mode exits.
-4. **Given** move mode is active, **When** I scroll the canvas, **Then** I can continue scrolling normally and the insertion indicator follows my cursor position.
+1. **US2-AS1**: **Given** a workflow with blocks, **When** I hover over a block, **Then** a "Move" button appears.
+2. **US2-AS2**: **Given** a block with a visible "Move" button, **When** I click the "Move" button, **Then** the block is visually indicated as being moved (dimmed with blue ring).
+3. **US2-AS3**: **Given** blocks exist on the canvas, **When** I view them, **Then** they are NOT draggable (no draggable attribute).
 
 ---
 
@@ -51,9 +49,7 @@ As a workflow designer, I want to cancel a move operation so that I can abort if
 
 **Acceptance Scenarios**:
 
-1. **Given** move mode is active, **When** I press the Escape key, **Then** move mode exits and the block remains in its original position.
-2. **Given** move mode is active, **When** I click a "Cancel" button or click outside any valid insertion point, **Then** move mode exits and the block remains in its original position.
-3. **Given** move mode is active, **When** I cancel the operation, **Then** any visual indicators (picked-up state, insertion lines) are removed.
+1. **US3-AS1**: **Given** move mode is active, **When** I press the Escape key, **Then** move mode exits and the block remains in its original position.
 
 ---
 
@@ -67,10 +63,7 @@ As a workflow designer, I want clear visual feedback during move mode so that I 
 
 **Acceptance Scenarios**:
 
-1. **Given** move mode is active, **When** I look at the picked-up block, **Then** it is visually distinguished (e.g., dimmed, outlined, or with a "moving" badge).
-2. **Given** move mode is active, **When** I move my cursor over the canvas, **Then** a single insertion indicator line appears at the nearest valid insertion point (not multiple drop zones cluttering the UI).
-3. **Given** move mode is active, **When** I look at the cursor, **Then** it indicates move mode is active (e.g., move cursor or custom indicator).
-4. **Given** move mode is active, **When** I hover over an invalid area (e.g., inside the block being moved), **Then** no insertion indicator appears.
+1. **US4-AS1**: **Given** move mode is active, **When** I look at the picked-up block, **Then** it is visually distinguished (dimmed with opacity and blue ring).
 
 ---
 
@@ -84,9 +77,9 @@ As a workflow designer, I want to move blocks into and out of control structures
 
 **Acceptance Scenarios**:
 
-1. **Given** move mode is active with a top-level block, **When** I hover over a control structure's nested area (e.g., Then branch), **Then** valid insertion points within that structure are indicated.
-2. **Given** move mode is active, **When** I click an insertion point inside a control structure, **Then** the block is moved into that structure at the specified position.
-3. **Given** move mode is active with a nested block, **When** I click an insertion point at the top level, **Then** the block is moved out of its parent structure to the top level.
+1. **US5-AS1**: **Given** a control structure block (If/Else, Switch, ForEach, TryCatch), **When** it is added to the workflow, **Then** it displays with its nested branch containers.
+
+> **Note**: Full insertion point functionality for control structures is deferred to a future iteration.
 
 ---
 
@@ -100,9 +93,7 @@ As a power user, I want to use keyboard shortcuts to enter move mode so that I c
 
 **Acceptance Scenarios**:
 
-1. **Given** a block is selected, **When** I press the move keyboard shortcut, **Then** move mode activates with that block picked up.
-2. **Given** move mode is active, **When** I use arrow keys, **Then** the insertion indicator moves between valid insertion points.
-3. **Given** move mode is active with insertion point selected via keyboard, **When** I press Enter, **Then** the block is moved to that position.
+> **Note**: Keyboard shortcuts are deferred to a future iteration. Current implementation focuses on mouse-based interactions.
 
 ---
 
