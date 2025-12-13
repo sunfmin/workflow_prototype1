@@ -6,9 +6,10 @@ import { BlockRenderer } from '../blocks/BlockRenderer';
 
 interface CanvasProps {
   draggedBlockType: BlockType | null;
+  onDropToZone?: (parentId: string) => void;
 }
 
-export function Canvas({ draggedBlockType }: CanvasProps) {
+export function Canvas({ draggedBlockType, onDropToZone }: CanvasProps) {
   const { workflow, addBlock } = useWorkflow();
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -45,7 +46,7 @@ export function Canvas({ draggedBlockType }: CanvasProps) {
                 </span>
               </button>
             )}
-            <BlockRenderer block={block} />
+            <BlockRenderer block={block} onDropToZone={onDropToZone} />
           </div>
         ))}
 

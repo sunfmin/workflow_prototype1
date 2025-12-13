@@ -50,6 +50,7 @@ export const storage = {
 
 export const STORAGE_KEYS = {
   WORKFLOWS: 'workflow_editor_workflows',
-  CURRENT: 'workflow_editor_current',
+  WORKFLOW_LIST: 'workflow_editor_workflow_list',
+  CURRENT_WORKFLOW_ID: 'workflow_editor_current_id',
   SETTINGS: 'workflow_editor_settings',
 } as const;

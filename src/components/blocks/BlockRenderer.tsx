@@ -10,9 +10,10 @@ import { TryCatchBlock } from './TryCatchBlock';
 
 interface BlockRendererProps {
   block: Block;
+  onDropToZone?: (parentId: string) => void;
 }
 
-export function BlockRenderer({ block }: BlockRendererProps) {
+export function BlockRenderer({ block, onDropToZone }: BlockRendererProps) {
   switch (block.type) {
     case 'set-variable':
       return (
@@ -33,13 +34,13 @@ export function BlockRenderer({ block }: BlockRendererProps) {
         </BaseBlock>
       );
     case 'if-else':
-      return <IfElseBlock block={block} />;
+      return <IfElseBlock block={block} onDropToZone={onDropToZone} />;
     case 'switch':
-      return <SwitchBlock block={block} />;
+      return <SwitchBlock block={block} onDropToZone={onDropToZone} />;
     case 'for-each':
-      return <ForEachBlock block={block} />;
+      return <ForEachBlock block={block} onDropToZone={onDropToZone} />;
     case 'try-catch':
-      return <TryCatchBlock block={block} />;
+      return <TryCatchBlock block={block} onDropToZone={onDropToZone} />;
     default:
       return null;
   }

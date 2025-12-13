@@ -9,7 +9,7 @@ import { Footer } from '../components/footer/Footer';
 import { executeWorkflow } from '../lib/workflow-executor';
 
 export default function WorkflowEditor() {
-  const { workflow } = useWorkflow();
+  const { workflow, addBlock } = useWorkflow();
   const [draggedBlockType, setDraggedBlockType] = useState<BlockType | null>(null);
   const [executionStatus, setExecutionStatus] = useState<ExecutionStatus>('idle');
   const [activePanel, setActivePanel] = useState<'console' | 'variables' | 'problems' | null>(null);
@@ -17,6 +17,17 @@ export default function WorkflowEditor() {
 
   const handleDragStart = (type: BlockType) => {
     setDraggedBlockType(type);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedBlockType(null);
+  };
+
+  const handleDropToZone = (parentId: string) => {
+    if (draggedBlockType) {
+      addBlock(draggedBlockType, parentId);
+      setDraggedBlockType(null);
+    }
   };
 
   const handleRun = async () => {
@@ -35,10 +46,10 @@ export default function WorkflowEditor() {
 
   return (
     <div className="bg-background-light dark:bg-background-dark font-display text-primary dark:text-white h-screen flex overflow-hidden selection:bg-neutral-200 dark:selection:bg-neutral-700">
-      <Sidebar onDragStart={handleDragStart} />
+      <Sidebar onDragStart={handleDragStart} onDragEnd={handleDragEnd} />
       <div className="flex-1 flex flex-col min-w-0 bg-[#f7f7f7] dark:bg-[#141414] relative">
         <Header onRun={handleRun} isRunning={executionStatus === 'running'} />
-        <Canvas draggedBlockType={draggedBlockType} />
+        <Canvas draggedBlockType={draggedBlockType} onDropToZone={handleDropToZone} />
         {activePanel === 'console' && consoleOutput.length > 0 && (
           <div className="h-32 bg-white dark:bg-[#1e1e1e] border-t border-neutral-200 dark:border-neutral-800 p-4 overflow-auto">
             <div className="font-mono text-xs space-y-1">

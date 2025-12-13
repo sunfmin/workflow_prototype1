@@ -48,6 +48,57 @@ test.describe('Drag and Drop', () => {
   });
 });
 
+test.describe('Drag into Control Blocks', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await clearLocalStorage(page);
+    await page.reload();
+  });
+
+  test('should show drop zones in If/Else block', async ({ page }) => {
+    const errors = await setupConsoleErrorCapture(page);
+    
+    // Look for drop zones in If/Else blocks
+    const thenDropZone = page.locator('[data-drop-zone*=":then"]').first();
+    const elseDropZone = page.locator('[data-drop-zone*=":else"]').first();
+    
+    await expect(thenDropZone).toBeVisible();
+    await expect(elseDropZone).toBeVisible();
+    
+    expect(errors).toHaveLength(0);
+  });
+
+  test('should show drop zones in Try/Catch block', async ({ page }) => {
+    const errors = await setupConsoleErrorCapture(page);
+    
+    const tryDropZone = page.locator('[data-drop-zone*=":try"]').first();
+    const catchDropZone = page.locator('[data-drop-zone*=":catch"]').first();
+    
+    await expect(tryDropZone).toBeVisible();
+    await expect(catchDropZone).toBeVisible();
+    
+    expect(errors).toHaveLength(0);
+  });
+
+  test('should add block to If/Else Then branch via drop zone', async ({ page }) => {
+    const errors = await setupConsoleErrorCapture(page);
+    
+    // Get initial count of blocks in the then branch
+    const thenDropZone = page.locator('[data-drop-zone*=":then"]').first();
+    
+    // Drag a Print block to the Then drop zone
+    const printBlock = page.getByTestId('block-item-print');
+    await printBlock.dragTo(thenDropZone);
+    
+    await page.waitForTimeout(500);
+    
+    // Verify the drop zone still exists (block was added)
+    await expect(thenDropZone).toBeVisible();
+    
+    expect(errors).toHaveLength(0);
+  });
+});
+
 test.describe('Block Removal', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');

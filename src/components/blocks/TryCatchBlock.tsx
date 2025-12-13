@@ -1,12 +1,14 @@
 import type { TryCatchBlock as TryCatchBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
+import { DropZone } from './DropZone';
 
 interface TryCatchBlockProps {
   block: TryCatchBlockType;
+  onDropToZone?: (parentId: string) => void;
 }
 
-export function TryCatchBlock({ block }: TryCatchBlockProps) {
+export function TryCatchBlock({ block, onDropToZone }: TryCatchBlockProps) {
   const { toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -67,11 +69,11 @@ export function TryCatchBlock({ block }: TryCatchBlockProps) {
           <div key={childBlock.id} className="relative group/nested">
             <div className="absolute -left-5 top-6 w-5 connector-solid"></div>
             <div className="absolute -left-5 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-            <BlockRenderer block={childBlock} />
+            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
           </div>
         ))}
-        {block.tryBlocks.length === 0 && (
-          <div className="text-neutral-400 text-sm italic">Drop blocks here</div>
+        {onDropToZone && (
+          <DropZone parentId={`${block.id}:try`} onDrop={onDropToZone} label="Drop in Try" />
         )}
       </div>
 
@@ -91,11 +93,11 @@ export function TryCatchBlock({ block }: TryCatchBlockProps) {
           <div key={childBlock.id} className="relative group/nested">
             <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
             <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-            <BlockRenderer block={childBlock} />
+            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
           </div>
         ))}
-        {block.catchBlocks.length === 0 && (
-          <div className="text-neutral-400 text-sm italic">Drop blocks here</div>
+        {onDropToZone && (
+          <DropZone parentId={`${block.id}:catch`} onDrop={onDropToZone} label="Drop in Catch" />
         )}
       </div>
 

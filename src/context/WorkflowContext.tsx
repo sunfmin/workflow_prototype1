@@ -2,7 +2,7 @@
  * Workflow state management context
  */
 
-import { createContext, useContext, useReducer, useCallback, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useReducer, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import type { Workflow, Block, BlockType, ActionHistory } from '../types/workflow';
 import { storage, STORAGE_KEYS } from '../lib/storage';
@@ -21,8 +21,15 @@ type WorkflowAction =
   | { type: 'UNDO' }
   | { type: 'REDO' };
 
+interface WorkflowListItem {
+  id: string;
+  name: string;
+  updatedAt: string;
+}
+
 interface WorkflowContextValue {
   workflow: Workflow;
+  workflowList: WorkflowListItem[];
   canUndo: boolean;
   canRedo: boolean;
   addBlock: (type: BlockType, parentId?: string, position?: number) => void;
@@ -33,6 +40,9 @@ interface WorkflowContextValue {
   updateName: (name: string) => void;
   undo: () => void;
   redo: () => void;
+  createWorkflow: (name?: string) => void;
+  switchWorkflow: (id: string) => void;
+  deleteWorkflow: (id: string) => void;
 }
 
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
@@ -125,6 +135,92 @@ function deleteBlockFromList(blocks: Block[], id: string): Block[] {
     });
 }
 
+// Add block to a specific parent container
+// parentId format: "blockId" for simple containers, "blockId:then", "blockId:else", "blockId:try", "blockId:catch", "blockId:case:caseId", "blockId:default"
+function addBlockToParent(blocks: Block[], newBlock: Block, parentId: string, position?: number): Block[] {
+  const [blockId, section, caseId] = parentId.split(':');
+  
+  return blocks.map((block) => {
+    if (block.id === blockId) {
+      if ('thenBlocks' in block && (section === 'then' || section === 'else')) {
+        if (section === 'then') {
+          const newThenBlocks = [...block.thenBlocks];
+          newThenBlocks.splice(position ?? newThenBlocks.length, 0, newBlock);
+          return { ...block, thenBlocks: newThenBlocks };
+        } else {
+          const newElseBlocks = [...block.elseBlocks];
+          newElseBlocks.splice(position ?? newElseBlocks.length, 0, newBlock);
+          return { ...block, elseBlocks: newElseBlocks };
+        }
+      }
+      if ('tryBlocks' in block && (section === 'try' || section === 'catch')) {
+        if (section === 'try') {
+          const newTryBlocks = [...block.tryBlocks];
+          newTryBlocks.splice(position ?? newTryBlocks.length, 0, newBlock);
+          return { ...block, tryBlocks: newTryBlocks };
+        } else {
+          const newCatchBlocks = [...block.catchBlocks];
+          newCatchBlocks.splice(position ?? newCatchBlocks.length, 0, newBlock);
+          return { ...block, catchBlocks: newCatchBlocks };
+        }
+      }
+      if ('blocks' in block && !section) {
+        const newBlocks = [...block.blocks];
+        newBlocks.splice(position ?? newBlocks.length, 0, newBlock);
+        return { ...block, blocks: newBlocks };
+      }
+      if ('cases' in block) {
+        if (section === 'case' && caseId) {
+          return {
+            ...block,
+            cases: block.cases.map((c) => {
+              if (c.id === caseId) {
+                const newCaseBlocks = [...c.blocks];
+                newCaseBlocks.splice(position ?? newCaseBlocks.length, 0, newBlock);
+                return { ...c, blocks: newCaseBlocks };
+              }
+              return c;
+            }),
+          };
+        }
+        if (section === 'default') {
+          const newDefaultBlocks = [...block.defaultBlocks];
+          newDefaultBlocks.splice(position ?? newDefaultBlocks.length, 0, newBlock);
+          return { ...block, defaultBlocks: newDefaultBlocks };
+        }
+      }
+    }
+    
+    // Recursively search in nested blocks
+    if ('thenBlocks' in block) {
+      return {
+        ...block,
+        thenBlocks: addBlockToParent(block.thenBlocks, newBlock, parentId, position),
+        elseBlocks: addBlockToParent(block.elseBlocks, newBlock, parentId, position),
+      };
+    }
+    if ('blocks' in block) {
+      return { ...block, blocks: addBlockToParent(block.blocks, newBlock, parentId, position) };
+    }
+    if ('tryBlocks' in block) {
+      return {
+        ...block,
+        tryBlocks: addBlockToParent(block.tryBlocks, newBlock, parentId, position),
+        catchBlocks: addBlockToParent(block.catchBlocks, newBlock, parentId, position),
+      };
+    }
+    if ('cases' in block) {
+      return {
+        ...block,
+        cases: block.cases.map((c) => ({ ...c, blocks: addBlockToParent(c.blocks, newBlock, parentId, position) })),
+        defaultBlocks: addBlockToParent(block.defaultBlocks, newBlock, parentId, position),
+      };
+    }
+    
+    return block;
+  });
+}
+
 function historyReducer(state: ActionHistory, action: WorkflowAction): ActionHistory {
   const now = new Date().toISOString();
   
@@ -138,10 +234,18 @@ function historyReducer(state: ActionHistory, action: WorkflowAction): ActionHis
     }
     
     case 'ADD_BLOCK': {
-      const { block, position } = action.payload;
-      const newBlocks = [...state.present.workflow.blocks];
-      const insertPosition = position ?? newBlocks.length;
-      newBlocks.splice(insertPosition, 0, block);
+      const { block, parentId, position } = action.payload;
+      let newBlocks: Block[];
+      
+      if (parentId) {
+        // Add to a specific parent container
+        newBlocks = addBlockToParent(state.present.workflow.blocks, block, parentId, position);
+      } else {
+        // Add to top-level blocks
+        newBlocks = [...state.present.workflow.blocks];
+        const insertPosition = position ?? newBlocks.length;
+        newBlocks.splice(insertPosition, 0, block);
+      }
       
       const newWorkflow = {
         ...state.present.workflow,
@@ -266,10 +370,72 @@ function findBlock(blocks: Block[], id: string): Block | undefined {
   return undefined;
 }
 
+function createEmptyWorkflow(name: string): Workflow {
+  return {
+    id: uuidv4(),
+    name,
+    blocks: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function loadWorkflowList(): WorkflowListItem[] {
+  return storage.get<WorkflowListItem[]>(STORAGE_KEYS.WORKFLOW_LIST) || [];
+}
+
+function saveWorkflowList(list: WorkflowListItem[]): void {
+  storage.set(STORAGE_KEYS.WORKFLOW_LIST, list);
+}
+
+function loadWorkflow(id: string): Workflow | null {
+  return storage.get<Workflow>(`workflow_${id}`);
+}
+
+function saveWorkflow(workflow: Workflow): void {
+  storage.set(`workflow_${workflow.id}`, workflow);
+}
+
+function removeWorkflowFromStorage(id: string): void {
+  storage.remove(`workflow_${id}`);
+}
+
 export function WorkflowProvider({ children }: { children: ReactNode }) {
+  const [workflowList, setWorkflowList] = useState<WorkflowListItem[]>(() => {
+    const list = loadWorkflowList();
+    if (list.length === 0) {
+      // Initialize with seed workflow
+      const seed = createSeedWorkflow();
+      const item: WorkflowListItem = { id: seed.id, name: seed.name, updatedAt: seed.updatedAt };
+      saveWorkflow(seed);
+      saveWorkflowList([item]);
+      storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, seed.id);
+      return [item];
+    }
+    return list;
+  });
+
   const [state, dispatch] = useReducer(historyReducer, null, () => {
-    const saved = storage.get<Workflow>(STORAGE_KEYS.WORKFLOWS);
-    const workflow = saved || createSeedWorkflow();
+    const currentId = storage.get<string>(STORAGE_KEYS.CURRENT_WORKFLOW_ID);
+    let workflow: Workflow | null = null;
+    
+    if (currentId) {
+      workflow = loadWorkflow(currentId);
+    }
+    
+    if (!workflow) {
+      // Load first workflow or create seed
+      const list = loadWorkflowList();
+      if (list.length > 0) {
+        workflow = loadWorkflow(list[0].id);
+      }
+      if (!workflow) {
+        workflow = createSeedWorkflow();
+        saveWorkflow(workflow);
+      }
+      storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, workflow.id);
+    }
+    
     return {
       past: [],
       present: { workflow, timestamp: new Date().toISOString() },
@@ -278,7 +444,17 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
-    storage.set(STORAGE_KEYS.WORKFLOWS, state.present.workflow);
+    const workflow = state.present.workflow;
+    saveWorkflow(workflow);
+    
+    // Update workflow list item
+    setWorkflowList((prev) => {
+      const updated = prev.map((item) =>
+        item.id === workflow.id ? { ...item, name: workflow.name, updatedAt: workflow.updatedAt } : item
+      );
+      saveWorkflowList(updated);
+      return updated;
+    });
   }, [state.present.workflow]);
 
   const addBlock = useCallback((type: BlockType, parentId?: string, position?: number) => {
@@ -309,10 +485,63 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
   const undo = useCallback(() => dispatch({ type: 'UNDO' }), []);
   const redo = useCallback(() => dispatch({ type: 'REDO' }), []);
 
+  const createWorkflow = useCallback((name?: string) => {
+    const newWorkflow = createEmptyWorkflow(name || 'New Workflow');
+    saveWorkflow(newWorkflow);
+    
+    const newItem: WorkflowListItem = {
+      id: newWorkflow.id,
+      name: newWorkflow.name,
+      updatedAt: newWorkflow.updatedAt,
+    };
+    
+    setWorkflowList((prev) => {
+      const updated = [...prev, newItem];
+      saveWorkflowList(updated);
+      return updated;
+    });
+    
+    storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, newWorkflow.id);
+    dispatch({ type: 'SET_WORKFLOW', payload: newWorkflow });
+  }, []);
+
+  const switchWorkflow = useCallback((id: string) => {
+    const workflow = loadWorkflow(id);
+    if (workflow) {
+      storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, id);
+      dispatch({ type: 'SET_WORKFLOW', payload: workflow });
+    }
+  }, []);
+
+  const deleteWorkflow = useCallback((id: string) => {
+    if (workflowList.length <= 1) {
+      return; // Don't delete the last workflow
+    }
+    
+    removeWorkflowFromStorage(id);
+    
+    setWorkflowList((prev) => {
+      const updated = prev.filter((item) => item.id !== id);
+      saveWorkflowList(updated);
+      
+      // If deleting current workflow, switch to another
+      if (state.present.workflow.id === id && updated.length > 0) {
+        const nextWorkflow = loadWorkflow(updated[0].id);
+        if (nextWorkflow) {
+          storage.set(STORAGE_KEYS.CURRENT_WORKFLOW_ID, nextWorkflow.id);
+          dispatch({ type: 'SET_WORKFLOW', payload: nextWorkflow });
+        }
+      }
+      
+      return updated;
+    });
+  }, [workflowList.length, state.present.workflow.id]);
+
   return (
     <WorkflowContext.Provider
       value={{
         workflow: state.present.workflow,
+        workflowList,
         canUndo: state.past.length > 0,
         canRedo: state.future.length > 0,
         addBlock,
@@ -323,6 +552,9 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
         updateName,
         undo,
         redo,
+        createWorkflow,
+        switchWorkflow,
+        deleteWorkflow,
       }}
     >
       {children}

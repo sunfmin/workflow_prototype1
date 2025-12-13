@@ -1,12 +1,14 @@
 import type { ForEachBlock as ForEachBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
+import { DropZone } from './DropZone';
 
 interface ForEachBlockProps {
   block: ForEachBlockType;
+  onDropToZone?: (parentId: string) => void;
 }
 
-export function ForEachBlock({ block }: ForEachBlockProps) {
+export function ForEachBlock({ block, onDropToZone }: ForEachBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -72,11 +74,11 @@ export function ForEachBlock({ block }: ForEachBlockProps) {
           <div key={childBlock.id} className="relative group/nested-leaf">
             <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
             <div className="absolute -left-4 top-4 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-white dark:ring-neutral-800 z-10"></div>
-            <BlockRenderer block={childBlock} />
+            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
           </div>
         ))}
-        {block.blocks.length === 0 && (
-          <div className="text-neutral-400 text-sm italic">Drop blocks here</div>
+        {onDropToZone && (
+          <DropZone parentId={block.id} onDrop={onDropToZone} label="Drop in For Each" />
         )}
       </div>
 

@@ -1,13 +1,15 @@
 import type { SwitchBlock as SwitchBlockType } from '../../types/workflow';
 import { useWorkflow } from '../../context/WorkflowContext';
 import { BlockRenderer } from './BlockRenderer';
+import { DropZone } from './DropZone';
 import { v4 as uuidv4 } from 'uuid';
 
 interface SwitchBlockProps {
   block: SwitchBlockType;
+  onDropToZone?: (parentId: string) => void;
 }
 
-export function SwitchBlock({ block }: SwitchBlockProps) {
+export function SwitchBlock({ block, onDropToZone }: SwitchBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -103,11 +105,11 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
               <div key={childBlock.id} className="relative group/nested">
                 <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
                 <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} />
+                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
               </div>
             ))}
-            {switchCase.blocks.length === 0 && (
-              <div className="text-neutral-400 text-sm italic">Drop blocks here</div>
+            {onDropToZone && (
+              <DropZone parentId={`${block.id}:case:${switchCase.id}`} onDrop={onDropToZone} label={`Drop in Case "${switchCase.value}"`} />
             )}
           </div>
         </div>
@@ -135,11 +137,11 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
               <div key={childBlock.id} className="relative group/nested">
                 <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
                 <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} />
+                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
               </div>
             ))}
-            {block.defaultBlocks.length === 0 && (
-              <div className="text-neutral-400 text-sm italic">Drop blocks here</div>
+            {onDropToZone && (
+              <DropZone parentId={`${block.id}:default`} onDrop={onDropToZone} label="Drop in Default" />
             )}
           </div>
         </>

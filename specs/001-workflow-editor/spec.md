@@ -41,7 +41,7 @@ A user needs to configure the behavior of workflow blocks by setting variables, 
 
 ### User Story 3 - Nest Blocks Within Control Structures (Priority: P2)
 
-A user wants to create complex workflows by nesting blocks inside control structures like If/Else, For Each, Try/Catch, and Switch blocks.
+A user wants to create complex workflows by nesting blocks inside control structures like If/Else, For Each, Try/Catch, and Switch blocks. They can drag blocks directly into the drop zones within control structures.
 
 **Why this priority**: Enables complex workflow logic but depends on basic block placement working first.
 
@@ -49,9 +49,10 @@ A user wants to create complex workflows by nesting blocks inside control struct
 
 **Acceptance Scenarios**:
 
-1. **Given** an "If/Else" block on the canvas, **When** the user adds a "Print" block inside the "If" branch, **Then** the Print block appears indented within the If section with indent guides
-2. **Given** a "Try/Catch" block on the canvas, **When** the user adds blocks to both Try and Catch sections, **Then** each section displays its blocks with proper visual separation
-3. **Given** a "Switch" block on the canvas, **When** the user adds a new case, **Then** a new case section appears with space for nested blocks
+1. **Given** an "If/Else" block on the canvas, **When** the user drags a "Print" block into the "If" branch drop zone, **Then** the Print block appears indented within the If section with indent guides
+2. **Given** a "Try/Catch" block on the canvas, **When** the user drags blocks into both Try and Catch section drop zones, **Then** each section displays its blocks with proper visual separation
+3. **Given** a "Switch" block on the canvas, **When** the user adds a new case, **Then** a new case section appears with a drop zone for nested blocks
+4. **Given** a "For Each" block on the canvas, **When** the user drags a block into the loop body drop zone, **Then** the block appears inside the For Each with proper indentation
 
 ---
 
@@ -87,6 +88,41 @@ A user wants to undo/redo changes, save their work, and manage the workflow life
 
 ---
 
+### User Story 7 - Move and Reorder Blocks (Priority: P2)
+
+A user wants to reorganize their workflow by moving blocks to different positions. They can drag existing blocks to reorder them or move them into/out of control structures.
+
+**Why this priority**: Essential for workflow editing - users need to reorganize blocks as they refine their logic.
+
+**Independent Test**: Can be fully tested by dragging an existing block to a new position and verifying it moves correctly.
+
+**Acceptance Scenarios**:
+
+1. **Given** a workflow with multiple blocks, **When** the user drags a block to a position between two other blocks, **Then** the block is inserted at that position
+2. **Given** a block outside a control structure, **When** the user drags it into an If/Else branch, **Then** the block moves inside the control structure
+3. **Given** a block inside a control structure, **When** the user drags it outside, **Then** the block moves to the top level of the workflow
+4. **Given** a block is being dragged, **When** hovering over valid drop zones, **Then** visual indicators show where the block will be placed
+
+---
+
+### User Story 8 - Manage Multiple Workflows (Priority: P2)
+
+A user wants to create, view, switch between, and delete multiple workflows. They can manage a collection of workflows from a workflow list.
+
+**Why this priority**: Users need to work on multiple workflows and organize their work.
+
+**Independent Test**: Can be fully tested by creating a new workflow, switching to it, and verifying it loads correctly.
+
+**Acceptance Scenarios**:
+
+1. **Given** the workflow editor is open, **When** the user clicks "New Workflow", **Then** a new empty workflow is created and displayed
+2. **Given** multiple workflows exist, **When** the user opens the workflow list, **Then** all workflows are displayed with their names and last modified dates
+3. **Given** the workflow list is open, **When** the user clicks on a workflow, **Then** that workflow is loaded into the editor
+4. **Given** a workflow in the list, **When** the user clicks delete, **Then** the workflow is removed after confirmation
+5. **Given** a workflow is open, **When** the user renames it, **Then** the new name is saved and displayed
+
+---
+
 ### User Story 6 - Collapse and Expand Blocks (Priority: P3)
 
 A user wants to collapse complex nested blocks to reduce visual clutter and focus on specific parts of the workflow.
@@ -109,6 +145,8 @@ A user wants to collapse complex nested blocks to reduce visual clutter and focu
 - What happens when the user tries to delete a block that contains nested blocks?
 - How does the system behave when a workflow has circular references or infinite loops?
 - What happens when the user tries to run an empty workflow?
+- What happens when the user tries to delete the last workflow?
+- What happens when moving a control block into itself (circular nesting)?
 
 ## Requirements *(mandatory)*
 
@@ -136,6 +174,14 @@ A user wants to collapse complex nested blocks to reduce visual clutter and focu
 - **FR-020**: System MUST allow removing Else blocks from If/Else structures
 - **FR-021**: System MUST allow adding and removing cases in Switch blocks
 - **FR-022**: System MUST display current cursor position (line, column) in the footer
+- **FR-023**: System MUST support drag-and-drop of blocks directly into control structure drop zones (If/Else branches, Try/Catch sections, Switch cases, For Each body)
+- **FR-024**: System MUST allow moving existing blocks by dragging them to new positions
+- **FR-025**: System MUST show visual drop zone indicators when dragging blocks
+- **FR-026**: System MUST support creating new workflows
+- **FR-027**: System MUST support listing all saved workflows
+- **FR-028**: System MUST support switching between workflows
+- **FR-029**: System MUST support deleting workflows with confirmation
+- **FR-030**: System MUST allow deleting blocks (including control blocks with nested content)
 
 ### Key Entities
 
