@@ -57,11 +57,9 @@ export function TryCatchBlock({ block }: TryCatchBlockProps) {
       className={`flex flex-col w-full max-w-2xl relative z-10 cursor-pointer group/trycatch ${isSelected ? 'ring-2 ring-primary/20' : ''} ${isBeingMoved ? 'opacity-50 ring-2 ring-blue-500 rounded-lg' : ''}`}
       data-block-id={block.id}
     >
-      <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer z-10">
+      <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm px-3 py-[11px] flex items-center justify-between w-full hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer z-10">
         <div className="flex items-center gap-3">
-          <div className="p-1 rounded bg-rose-100 dark:bg-rose-900/30">
-            <span className="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px]">bug_report</span>
-          </div>
+          <span className="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px]">bug_report</span>
           <div className="flex items-center gap-2 text-sm font-medium text-primary dark:text-white">
             <span className="font-bold text-rose-600 dark:text-rose-400">Try</span>
             <span className="text-neutral-500 font-normal ml-2 text-xs">Execute potentially unsafe code</span>

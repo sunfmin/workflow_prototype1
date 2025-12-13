@@ -67,11 +67,9 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
       data-block-id={block.id}
       onClick={handleClick}
     >
-      <div className={`bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : 'border-neutral-200 dark:border-neutral-700'} rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer z-10`}>
+      <div className={`bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : 'border-neutral-200 dark:border-neutral-700'} rounded-t-lg shadow-sm px-3 py-[11px] flex items-center justify-between w-full hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer z-10`}>
         <div className="flex items-center gap-3">
-          <div className="p-1 rounded bg-blue-100 dark:bg-blue-900/30">
-            <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px]">alt_route</span>
-          </div>
+          <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px]">alt_route</span>
           <div className="flex items-center gap-2 text-sm font-medium text-primary dark:text-white">
             <span className="font-bold text-blue-600 dark:text-blue-400">If</span>
             <input
@@ -79,7 +77,7 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
               value={block.condition}
               onChange={(e) => updateBlock(block.id, { condition: e.target.value })}
               onClick={(e) => e.stopPropagation()}
-              className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded text-xs font-mono border border-neutral-200 dark:border-neutral-700"
+              className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0 h-5 rounded text-xs font-mono border border-neutral-200 dark:border-neutral-700"
               data-testid={`block-${block.id}-condition`}
             />
           </div>

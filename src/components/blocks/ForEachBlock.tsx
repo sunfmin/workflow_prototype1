@@ -55,12 +55,12 @@ export function ForEachBlock({ block }: ForEachBlockProps) {
       className={`flex flex-col w-full cursor-pointer group/foreach ${isSelected ? 'ring-2 ring-primary/20' : ''} ${isBeingMoved ? 'opacity-50 ring-2 ring-blue-500 rounded-lg' : ''}`}
       data-block-id={block.id}
     >
-      <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between hover:border-purple-400 transition-colors">
+      <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm px-3 py-[11px] flex items-center justify-between hover:border-purple-400 transition-colors">
         <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[18px]">repeat</span>
+          <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px]">repeat</span>
           <div className="flex items-center gap-2 text-sm font-medium">
             <span className="text-purple-600 dark:text-purple-400 font-bold">For Each</span>
-            <span className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded text-xs font-mono border border-neutral-200 dark:border-neutral-700 text-purple-700 dark:text-purple-300">
+            <span className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0 h-5 flex items-center rounded text-xs font-mono border border-neutral-200 dark:border-neutral-700 text-purple-700 dark:text-purple-300">
               {block.itemVariable}
             </span>
             <span className="text-primary dark:text-white">in</span>
@@ -69,7 +69,7 @@ export function ForEachBlock({ block }: ForEachBlockProps) {
               value={block.listExpression}
               onChange={(e) => updateBlock(block.id, { listExpression: e.target.value })}
               onClick={(e) => e.stopPropagation()}
-              className="w-24 bg-neutral-100 dark:bg-neutral-800 border-none rounded px-2 py-0.5 text-xs font-mono text-center focus:ring-1 focus:ring-purple-500"
+              className="w-24 bg-neutral-100 dark:bg-neutral-800 border-none rounded px-2 py-0 h-5 text-xs font-mono text-center focus:ring-1 focus:ring-purple-500"
             />
           </div>
         </div>
