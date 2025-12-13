@@ -127,10 +127,10 @@
 
 ### Implementation for User Story 5
 
-- [ ] T035 [US5] Update Else branch header in `src/components/blocks/IfElseBlock.tsx` - hover delete, match End If styling
-- [ ] T036 [US5] Update Case headers in `src/components/blocks/SwitchBlock.tsx` - hover delete, match End Switch styling
-- [ ] T037 [US5] Update Default header in `src/components/blocks/SwitchBlock.tsx` - hover delete, match End Switch styling
-- [ ] T038 [US5] Remove horizontal divider lines from all branch headers
+- [x] T035 [US5] Update Else branch header in `src/components/blocks/IfElseBlock.tsx` - hover delete, match End If styling
+- [x] T036 [US5] Update Case headers in `src/components/blocks/SwitchBlock.tsx` - hover delete, match End Switch styling
+- [x] T037 [US5] Update Default header in `src/components/blocks/SwitchBlock.tsx` - hover delete, match End Switch styling
+- [x] T038 [US5] Remove horizontal divider lines from all branch headers
 
 **Checkpoint**: Branch headers are polished with consistent styling
 
