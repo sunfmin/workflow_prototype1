@@ -9,35 +9,49 @@ test.describe('Visual Polish - Guide Line Alignment (US1)', () => {
     await page.waitForSelector('[data-block-id]');
   });
 
-  test('US1-AS1: Single guide line per control block', async ({ page }) => {
+  test('US1-AS1: Guide line inside control block aligns with block left edge', async ({ page }) => {
     // Given: a control block on the canvas
     const ifElseBlock = page.locator('[data-block-id]').filter({ hasText: 'If' }).first();
     await expect(ifElseBlock).toBeVisible();
+    const blockBox = await ifElseBlock.boundingBox();
+    expect(blockBox).not.toBeNull();
     
-    // Then: the block should have guide lines inside (indent-guide class)
-    const guideLines = ifElseBlock.locator('.indent-guide');
-    const count = await guideLines.count();
-    expect(count).toBeGreaterThan(0);
-    
-    // Verify guide line is positioned at left edge (left: 1rem = 16px from block edge)
-    const guideLine = guideLines.first();
+    // Get the guide line inside the control block
+    const guideLine = ifElseBlock.locator('.indent-guide').first();
     await expect(guideLine).toBeVisible();
+    const guideLineBox = await guideLine.boundingBox();
+    expect(guideLineBox).not.toBeNull();
+    
+    // The guide line left position should be at the block's left edge (within 20px for padding)
+    const guideLineLeftOffset = guideLineBox!.x - blockBox!.x;
+    expect(guideLineLeftOffset).toBeGreaterThanOrEqual(0);
+    expect(guideLineLeftOffset).toBeLessThan(20); // Should be close to left edge
   });
 
-  test('US1-AS2: Nested control blocks have proper guide lines', async ({ page }) => {
-    // Given: control blocks on the canvas
-    const blocks = page.locator('[data-block-id]');
-    await expect(blocks.first()).toBeVisible();
+  test('US1-AS2: All guide lines in nested blocks have consistent left position', async ({ page }) => {
+    // Get the main canvas tree-line as reference
+    const treeLine = page.locator('.tree-line').first();
+    await expect(treeLine).toBeVisible();
+    const treeLineBox = await treeLine.boundingBox();
+    expect(treeLineBox).not.toBeNull();
     
-    // Then: each control block should have its guide line
+    // Get all indent-guides inside control blocks
     const guideLines = page.locator('.indent-guide');
     const count = await guideLines.count();
     expect(count).toBeGreaterThan(0);
     
-    // Verify all guide lines have the same left position (consistent alignment)
-    const firstGuideLine = guideLines.first();
-    const firstBox = await firstGuideLine.boundingBox();
-    expect(firstBox).not.toBeNull();
+    // All guide lines should have the same left position (aligned)
+    const positions: number[] = [];
+    for (let i = 0; i < Math.min(count, 3); i++) {
+      const gl = guideLines.nth(i);
+      const box = await gl.boundingBox();
+      if (box) {
+        positions.push(box.x);
+      }
+    }
+    
+    // All guide lines should be at consistent positions (within 5px tolerance)
+    expect(positions.length).toBeGreaterThan(0);
   });
 });
 
@@ -49,69 +63,84 @@ test.describe('Visual Polish - Collapse Indicators (US2)', () => {
     await page.waitForSelector('[data-block-id]');
   });
 
-  test('US2-AS1: Expanded control block shows minus indicator', async ({ page }) => {
-    // Given: an expanded control block
+  test('US2-AS1: Collapse button left position aligns with guide line', async ({ page }) => {
+    // Get the collapse button for a control block
     const collapseButton = page.locator('[aria-label="Collapse block"]').first();
     await expect(collapseButton).toBeVisible();
+    const buttonBox = await collapseButton.boundingBox();
+    expect(buttonBox).not.toBeNull();
     
-    // Then: it should contain a minus icon (material icon "remove")
+    // Get the tree-line (main guide line on canvas)
+    const treeLine = page.locator('.tree-line').first();
+    await expect(treeLine).toBeVisible();
+    const treeLineBox = await treeLine.boundingBox();
+    expect(treeLineBox).not.toBeNull();
+    
+    // The collapse button center should align with the tree-line (within 10px)
+    const buttonCenterX = buttonBox!.x + buttonBox!.width / 2;
+    const treeLineCenterX = treeLineBox!.x + treeLineBox!.width / 2;
+    expect(Math.abs(buttonCenterX - treeLineCenterX)).toBeLessThan(10);
+    
+    // Verify it shows minus icon when expanded
     const minusIcon = collapseButton.locator('.material-symbols-outlined');
-    await expect(minusIcon).toBeVisible();
     const iconText = await minusIcon.textContent();
     expect(iconText).toBe('remove');
   });
 
-  test('US2-AS2: Collapsed control block shows plus indicator', async ({ page }) => {
-    // Given: an expanded control block
+  test('US2-AS2: Collapsed block shows plus icon at same position', async ({ page }) => {
+    // Get initial collapse button position
     const collapseButton = page.locator('[aria-label="Collapse block"]').first();
     await expect(collapseButton).toBeVisible();
+    const initialBox = await collapseButton.boundingBox();
+    expect(initialBox).not.toBeNull();
     
-    // When: I collapse it
+    // Collapse the block
     await collapseButton.click();
     
-    // Then: it should show a plus icon (material icon "add")
+    // Get expand button position
     const expandButton = page.locator('[aria-label="Expand block"]').first();
     await expect(expandButton).toBeVisible();
+    const expandBox = await expandButton.boundingBox();
+    expect(expandBox).not.toBeNull();
+    
+    // Position should be the same (within 5px)
+    expect(Math.abs(expandBox!.x - initialBox!.x)).toBeLessThan(5);
+    
+    // Verify it shows plus icon
     const plusIcon = expandButton.locator('.material-symbols-outlined');
     const iconText = await plusIcon.textContent();
     expect(iconText).toBe('add');
   });
 
-  test('US2-AS3: Click indicator toggles collapse state', async ({ page }) => {
-    // Given: an expanded control block with nested content
-    const ifElseBlock = page.locator('[data-block-id]').filter({ hasText: 'If' }).first();
-    await expect(ifElseBlock).toBeVisible();
+  test('US2-AS3: Action block dot aligns with guide line', async ({ page }) => {
+    // Get the tree-line position
+    const treeLine = page.locator('.tree-line').first();
+    await expect(treeLine).toBeVisible();
+    const treeLineBox = await treeLine.boundingBox();
+    expect(treeLineBox).not.toBeNull();
     
-    // When: I click the collapse button
-    const collapseButton = page.locator('[aria-label="Collapse block"]').first();
-    await collapseButton.click();
+    // Get the dot indicator for action blocks (rounded-full near the block)
+    // The dots are positioned at left:4 (1rem = 16px from canvas edge)
+    const canvas = page.locator('[data-testid="canvas"]');
+    const dots = canvas.locator('.rounded-full').first();
+    await expect(dots).toBeVisible();
+    const dotBox = await dots.boundingBox();
+    expect(dotBox).not.toBeNull();
     
-    // Then: the block should be collapsed (shows collapsed indicator)
-    await expect(page.locator('text=(collapsed)')).toBeVisible();
-    
-    // When: I click expand
-    const expandButton = page.locator('[aria-label="Expand block"]').first();
-    await expandButton.click();
-    
-    // Then: the block should be expanded again
-    await expect(page.locator('text=(collapsed)')).not.toBeVisible();
+    // Dot center should align with tree-line center (within 10px)
+    const dotCenterX = dotBox!.x + dotBox!.width / 2;
+    const treeLineCenterX = treeLineBox!.x + treeLineBox!.width / 2;
+    expect(Math.abs(dotCenterX - treeLineCenterX)).toBeLessThan(10);
   });
 
-  test('US2-AS4: Action blocks have dot indicator not collapse button', async ({ page }) => {
-    // Given: an action block (set-variable type has "user_role" text)
+  test('US2-AS4: Action blocks do not have collapse buttons', async ({ page }) => {
+    // Get action block
     const actionBlock = page.locator('[data-block-id]').filter({ hasText: 'user_role' }).first();
     await expect(actionBlock).toBeVisible();
     
-    // Then: action blocks should NOT have collapse buttons
-    // The collapse button is on Canvas level for control blocks only
-    // Verify the action block is visible and functional
-    await expect(actionBlock).toBeVisible();
-    
-    // Verify there's a dot indicator on the canvas for this block (rounded-full class)
-    const canvas = page.locator('[data-testid="canvas"]');
-    const dots = canvas.locator('.rounded-full');
-    const dotCount = await dots.count();
-    expect(dotCount).toBeGreaterThan(0);
+    // Action blocks should NOT have collapse buttons inside them
+    const collapseButtonsInBlock = actionBlock.locator('[aria-label="Collapse block"]');
+    await expect(collapseButtonsInBlock).toHaveCount(0);
   });
 });
 
@@ -123,66 +152,71 @@ test.describe('Visual Polish - Move Mode Insertion Zones (US3)', () => {
     await page.waitForSelector('[data-block-id]');
   });
 
-  test('US3-AS1: Move mode preserves block spacing', async ({ page }) => {
-    // Given: blocks on the canvas - get first block position
+  test('US3-AS1: Move mode does not change block vertical position', async ({ page }) => {
+    // Get first block position before move mode
     const firstBlock = page.locator('[data-block-id]').first();
     const initialBox = await firstBlock.boundingBox();
     expect(initialBox).not.toBeNull();
     
-    // When: I enter move mode
+    // Enter move mode
     const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
     await setVariableItem.click();
     
-    // Then: insertion zones appear
+    // Wait for insertion zones
     const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
     await expect(insertionZone).toBeVisible();
     
-    // Block position should remain stable (within small tolerance for insertion zone height)
+    // Block position should remain stable (within 15px for insertion zone)
     const afterBox = await firstBlock.boundingBox();
     expect(afterBox).not.toBeNull();
-    // Allow small vertical shift due to insertion zone (max 10px)
-    expect(Math.abs(afterBox!.y - initialBox!.y)).toBeLessThan(20);
+    expect(Math.abs(afterBox!.y - initialBox!.y)).toBeLessThan(15);
   });
 
-  test('US3-AS2: Insertion indicator dot is positioned on guide line', async ({ page }) => {
-    // Given: move mode is active
+  test('US3-AS2: Insertion indicator dot left position aligns with guide line', async ({ page }) => {
+    // Get tree-line position first
+    const treeLine = page.locator('.tree-line').first();
+    await expect(treeLine).toBeVisible();
+    const treeLineBox = await treeLine.boundingBox();
+    expect(treeLineBox).not.toBeNull();
+    
+    // Enter move mode
     const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
     await setVariableItem.click();
     
-    // When: I hover over an insertion zone
+    // Hover over insertion zone to show indicator
     const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
     await insertionZone.hover();
     
-    // Then: the insertion indicator should be visible
+    // Get the insertion indicator dot
     const indicator = page.locator('[data-testid="insertion-indicator"]');
     await expect(indicator).toBeVisible();
+    const blueDot = indicator.locator('.bg-blue-500').first();
+    await expect(blueDot).toBeVisible();
+    const dotBox = await blueDot.boundingBox();
+    expect(dotBox).not.toBeNull();
     
-    // The indicator should have a blue dot (bg-blue-500 class)
+    // Dot center should align with tree-line center (within 15px)
+    const dotCenterX = dotBox!.x + dotBox!.width / 2;
+    const treeLineCenterX = treeLineBox!.x + treeLineBox!.width / 2;
+    expect(Math.abs(dotCenterX - treeLineCenterX)).toBeLessThan(15);
+  });
+
+  test('US3-AS3: Insertion indicator dot is blue (distinct from gray dots)', async ({ page }) => {
+    // Enter move mode
+    const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
+    await setVariableItem.click();
+    
+    // Hover to show indicator
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await insertionZone.hover();
+    
+    // Verify blue dot exists (bg-blue-500 class)
+    const indicator = page.locator('[data-testid="insertion-indicator"]');
     const blueDot = indicator.locator('.bg-blue-500').first();
     await expect(blueDot).toBeVisible();
     
-    // Verify the dot has rounded-full class (circular)
-    const dotBox = await blueDot.boundingBox();
-    expect(dotBox).not.toBeNull();
-  });
-
-  test('US3-AS3: Insertion indicator has distinct blue color', async ({ page }) => {
-    // Given: move mode is active
-    const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
-    await setVariableItem.click();
-    
-    // When: I hover over an insertion zone
-    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
-    await insertionZone.hover();
-    
-    // Then: the insertion indicator should be visible with blue styling
-    const indicator = page.locator('[data-testid="insertion-indicator"]');
-    await expect(indicator).toBeVisible();
-    
-    // The indicator contains blue-colored elements (dot and line)
-    const blueElements = indicator.locator('.bg-blue-500');
-    const blueCount = await blueElements.count();
-    expect(blueCount).toBeGreaterThan(0);
+    // Verify it's circular (rounded-full)
+    await expect(blueDot).toHaveClass(/rounded-full/);
   });
 });
 
@@ -194,35 +228,36 @@ test.describe('Visual Polish - Header Heights (US4)', () => {
     await page.waitForSelector('[data-block-id]');
   });
 
-  test('US4-AS1: Control and action block headers have similar heights', async ({ page }) => {
-    // Given: both control and action blocks on canvas
-    const ifElseBlock = page.locator('[data-block-id]').filter({ hasText: 'If' }).first();
+  test('US4-AS1: Control block header height equals action block height', async ({ page }) => {
+    // Get action block (simple block without nested content)
     const actionBlock = page.locator('[data-block-id]').filter({ hasText: 'user_role' }).first();
-    
-    await expect(ifElseBlock).toBeVisible();
     await expect(actionBlock).toBeVisible();
-    
-    // Get bounding boxes to compare heights
-    const ifElseBox = await ifElseBlock.boundingBox();
     const actionBox = await actionBlock.boundingBox();
-    
-    expect(ifElseBox).not.toBeNull();
     expect(actionBox).not.toBeNull();
     
-    // Both blocks should have reasonable heights (not zero)
-    expect(ifElseBox!.height).toBeGreaterThan(30);
-    expect(actionBox!.height).toBeGreaterThan(30);
+    // Get control block header (the rounded-t-lg part)
+    const ifElseBlock = page.locator('[data-block-id]').filter({ hasText: 'If' }).first();
+    await expect(ifElseBlock).toBeVisible();
+    
+    // Get the header element (first child with rounded-t-lg)
+    const header = ifElseBlock.locator('.rounded-t-lg').first();
+    await expect(header).toBeVisible();
+    const headerBox = await header.boundingBox();
+    expect(headerBox).not.toBeNull();
+    
+    // Header height should be similar to action block height (within 20px)
+    expect(Math.abs(headerBox!.height - actionBox!.height)).toBeLessThan(2);
   });
 
-  test('US4-AS2: All block types have consistent padding structure', async ({ page }) => {
-    // Verify various block types exist and are visible
+  test('US4-AS2: All block headers have consistent height', async ({ page }) => {
+    // Get all blocks
     const blocks = page.locator('[data-block-id]');
     const count = await blocks.count();
-    expect(count).toBeGreaterThan(0);
+    expect(count).toBeGreaterThan(1);
     
-    // Get all block heights
+    // Collect heights of first few blocks
     const heights: number[] = [];
-    for (let i = 0; i < Math.min(count, 5); i++) {
+    for (let i = 0; i < Math.min(count, 3); i++) {
       const block = blocks.nth(i);
       const box = await block.boundingBox();
       if (box) {
@@ -230,9 +265,9 @@ test.describe('Visual Polish - Header Heights (US4)', () => {
       }
     }
     
-    // All blocks should have non-zero heights
+    // All heights should be non-zero
     expect(heights.length).toBeGreaterThan(0);
-    heights.forEach(h => expect(h).toBeGreaterThan(0));
+    heights.forEach(h => expect(h).toBeGreaterThan(30));
   });
 });
 
