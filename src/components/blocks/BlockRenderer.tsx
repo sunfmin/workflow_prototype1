@@ -10,40 +10,36 @@ import { TryCatchBlock } from './TryCatchBlock';
 
 interface BlockRendererProps {
   block: Block;
-  onDropToZone?: (parentId: string) => void;
-  isDragging?: boolean;
-  onDragStart?: (blockId: string) => void;
-  onDragEnd?: () => void;
 }
 
-export function BlockRenderer({ block, onDropToZone, isDragging, onDragStart, onDragEnd }: BlockRendererProps) {
+export function BlockRenderer({ block }: BlockRendererProps) {
   switch (block.type) {
     case 'set-variable':
       return (
-        <BaseBlock block={block} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+        <BaseBlock block={block}>
           <SetVariableBlock block={block} />
         </BaseBlock>
       );
     case 'print':
       return (
-        <BaseBlock block={block} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+        <BaseBlock block={block}>
           <PrintBlock block={block} />
         </BaseBlock>
       );
     case 'wait':
       return (
-        <BaseBlock block={block} onDragStart={onDragStart} onDragEnd={onDragEnd}>
+        <BaseBlock block={block}>
           <WaitBlock block={block} />
         </BaseBlock>
       );
     case 'if-else':
-      return <IfElseBlock block={block} onDropToZone={onDropToZone} isDragging={isDragging} onDragStart={onDragStart} onDragEnd={onDragEnd} />;
+      return <IfElseBlock block={block} />;
     case 'switch':
-      return <SwitchBlock block={block} onDropToZone={onDropToZone} isDragging={isDragging} onDragStart={onDragStart} onDragEnd={onDragEnd} />;
+      return <SwitchBlock block={block} />;
     case 'for-each':
-      return <ForEachBlock block={block} onDropToZone={onDropToZone} isDragging={isDragging} onDragStart={onDragStart} onDragEnd={onDragEnd} />;
+      return <ForEachBlock block={block} />;
     case 'try-catch':
-      return <TryCatchBlock block={block} onDropToZone={onDropToZone} isDragging={isDragging} onDragStart={onDragStart} onDragEnd={onDragEnd} />;
+      return <TryCatchBlock block={block} />;
     default:
       return null;
   }

@@ -3,7 +3,8 @@ import { BLOCK_DEFINITIONS } from '../../lib/block-definitions';
 
 interface BlockItemProps {
   type: BlockType;
-  onDragStart: (type: BlockType) => void;
+  onClick: (type: BlockType) => void;
+  isSelected?: boolean;
 }
 
 const colorClasses: Record<string, { bg: string; text: string; darkBg: string; darkText: string }> = {
@@ -15,17 +16,20 @@ const colorClasses: Record<string, { bg: string; text: string; darkBg: string; d
   orange: { bg: 'bg-orange-100', text: 'text-orange-600', darkBg: 'dark:bg-orange-900/30', darkText: 'dark:text-orange-400' },
 };
 
-export function BlockItem({ type, onDragStart }: BlockItemProps) {
+export function BlockItem({ type, onClick, isSelected }: BlockItemProps) {
   const definition = BLOCK_DEFINITIONS[type];
   const colors = colorClasses[definition.color] || colorClasses.blue;
 
   return (
     <div
-      draggable
-      onDragStart={() => onDragStart(type)}
+      onClick={() => onClick(type)}
       data-block-type={type}
       data-testid={`block-item-${type}`}
-      className="group flex items-center gap-3 p-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-grab active:cursor-grabbing border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 transition-all"
+      className={`group flex items-center gap-3 p-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer border transition-all ${
+        isSelected 
+          ? 'border-primary bg-primary/5 ring-2 ring-primary/20' 
+          : 'border-transparent hover:border-neutral-200 dark:hover:border-neutral-700'
+      }`}
     >
       <div className={`size-8 rounded ${colors.bg} ${colors.text} ${colors.darkBg} ${colors.darkText} flex items-center justify-center`}>
         <span className="material-symbols-outlined text-[18px]">{definition.icon}</span>

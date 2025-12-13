@@ -5,15 +5,12 @@ import { SearchInput } from './SearchInput';
 import { BlockCategory } from './BlockCategory';
 
 interface SidebarProps {
-  onDragStart: (type: BlockType) => void;
-  onDragEnd?: () => void;
+  onBlockClick: (type: BlockType) => void;
+  selectedBlockType?: BlockType | null;
 }
 
-export function Sidebar({ onDragStart, onDragEnd }: SidebarProps) {
+export function Sidebar({ onBlockClick, selectedBlockType }: SidebarProps) {
   const [search, setSearch] = useState('');
-
-  // onDragEnd is available for future use
-  void onDragEnd;
 
   const filteredCategories = BLOCK_CATEGORIES.map((category) => ({
     ...category,
@@ -38,7 +35,8 @@ export function Sidebar({ onDragStart, onDragEnd }: SidebarProps) {
               name={category.name}
               color={category.color}
               blocks={category.blocks}
-              onDragStart={onDragStart}
+              onBlockClick={onBlockClick}
+              selectedBlockType={selectedBlockType}
             />
           ))}
         </div>

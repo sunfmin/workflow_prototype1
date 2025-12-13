@@ -7,8 +7,6 @@ interface BaseBlockProps {
   block: Block;
   children?: ReactNode;
   onClick?: () => void;
-  onDragStart?: (blockId: string) => void;
-  onDragEnd?: () => void;
 }
 
 const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg: string; iconText: string }> = {
@@ -50,11 +48,12 @@ const colorClasses: Record<string, { border: string; hoverBorder: string; iconBg
   },
 };
 
-export function BaseBlock({ block, children, onClick, onDragStart, onDragEnd }: BaseBlockProps) {
-  const { deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+export function BaseBlock({ block, children, onClick }: BaseBlockProps) {
+  const { deleteBlock, selectedBlockId, selectBlock, enterMoveMode, moveMode } = useWorkflow();
   const definition = BLOCK_DEFINITIONS[block.type];
   const colors = colorClasses[definition.color] || colorClasses.blue;
   const isSelected = selectedBlockId === block.id;
+  const isBeingMoved = moveMode.active && moveMode.type === 'move' && moveMode.blockId === block.id;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -67,34 +66,40 @@ export function BaseBlock({ block, children, onClick, onDragStart, onDragEnd }: 
     deleteBlock(block.id);
   };
 
-  const handleDragStart = (e: React.DragEvent) => {
-    e.dataTransfer.setData('blockId', block.id);
-    e.dataTransfer.effectAllowed = 'move';
-    onDragStart?.(block.id);
+  const handleMove = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    enterMoveMode(block.id);
   };
 
   return (
     <div
-      draggable
-      onDragStart={handleDragStart}
-      onDragEnd={onDragEnd}
       onClick={handleClick}
       data-testid={`block-${block.id}`}
       data-block-id={block.id}
-      className={`group/base bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-grab active:cursor-grabbing relative z-10`}
+      className={`group/base bg-white dark:bg-[#1e1e1e] border ${isSelected ? 'border-primary ring-2 ring-primary/20' : colors.border} rounded-lg shadow-sm hover:shadow-md p-3 flex items-center gap-3 w-fit ${colors.hoverBorder} transition-all cursor-pointer relative z-10 ${isBeingMoved ? 'opacity-50 ring-2 ring-blue-500' : ''}`}
     >
       <span className={`material-symbols-outlined ${colors.iconText} text-[20px]`}>
         {definition.icon}
       </span>
       {children}
-      <button
-        onClick={handleDelete}
-        data-testid="delete-block-button"
-        className="ml-2 opacity-0 group-hover/base:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-all"
-        title="Delete block"
-      >
-        <span className="material-symbols-outlined text-[16px]">delete</span>
-      </button>
+      <div className="ml-2 flex items-center gap-1">
+        <button
+          onClick={handleMove}
+          data-testid="move-block-button"
+          className="opacity-0 group-hover/base:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-blue-100 dark:hover:bg-blue-900/30 text-neutral-400 hover:text-blue-600 transition-all"
+          title="Move block"
+        >
+          <span className="material-symbols-outlined text-[16px]">open_with</span>
+        </button>
+        <button
+          onClick={handleDelete}
+          data-testid="delete-block-button"
+          className="opacity-0 group-hover/base:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/30 text-neutral-400 hover:text-rose-600 transition-all"
+          title="Delete block"
+        >
+          <span className="material-symbols-outlined text-[16px]">delete</span>
+        </button>
+      </div>
     </div>
   );
 }

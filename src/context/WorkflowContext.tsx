@@ -4,9 +4,17 @@
 
 import { createContext, useContext, useReducer, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import type { Workflow, Block, BlockType, ActionHistory } from '../types/workflow';
+import type { Workflow, Block, BlockType, ActionHistory, MoveMode, InsertionPoint } from '../types/workflow';
 import { storage, STORAGE_KEYS } from '../lib/storage';
 import { createSeedWorkflow } from '../data/seed-workflow';
+
+const initialMoveMode: MoveMode = {
+  active: false,
+  type: 'add',
+  blockType: undefined,
+  blockId: undefined,
+  hoveredPoint: null,
+};
 
 const MAX_HISTORY = 50;
 
@@ -45,6 +53,13 @@ interface WorkflowContextValue {
   createWorkflow: (name?: string) => string;
   switchWorkflow: (id: string) => void;
   deleteWorkflow: (id: string) => void;
+  // Move mode
+  moveMode: MoveMode;
+  enterAddMode: (blockType: BlockType) => void;
+  enterMoveMode: (blockId: string) => void;
+  exitMoveMode: () => void;
+  setHoveredPoint: (point: InsertionPoint | null) => void;
+  confirmPlacement: () => void;
 }
 
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
@@ -574,6 +589,52 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
     });
   }, [workflowList.length, state.present.workflow.id]);
 
+  // Move mode state and actions
+  const [moveMode, setMoveMode] = useState<MoveMode>(initialMoveMode);
+
+  const enterAddMode = useCallback((blockType: BlockType) => {
+    setMoveMode({
+      active: true,
+      type: 'add',
+      blockType,
+      blockId: undefined,
+      hoveredPoint: null,
+    });
+  }, []);
+
+  const enterMoveMode = useCallback((blockId: string) => {
+    setMoveMode({
+      active: true,
+      type: 'move',
+      blockType: undefined,
+      blockId,
+      hoveredPoint: null,
+    });
+  }, []);
+
+  const exitMoveMode = useCallback(() => {
+    setMoveMode(initialMoveMode);
+  }, []);
+
+  const setHoveredPoint = useCallback((point: InsertionPoint | null) => {
+    setMoveMode((prev) => ({ ...prev, hoveredPoint: point }));
+  }, []);
+
+  const confirmPlacement = useCallback(() => {
+    if (!moveMode.active || !moveMode.hoveredPoint) return;
+
+    const { parentId, section, position } = moveMode.hoveredPoint;
+    const targetParentId = parentId ? (section ? `${parentId}:${section}` : parentId) : undefined;
+
+    if (moveMode.type === 'add' && moveMode.blockType) {
+      addBlock(moveMode.blockType, targetParentId, position);
+    } else if (moveMode.type === 'move' && moveMode.blockId) {
+      moveBlock(moveMode.blockId, targetParentId, position);
+    }
+
+    setMoveMode(initialMoveMode);
+  }, [moveMode, addBlock, moveBlock]);
+
   return (
     <WorkflowContext.Provider
       value={{
@@ -594,6 +655,13 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
         createWorkflow,
         switchWorkflow,
         deleteWorkflow,
+        // Move mode
+        moveMode,
+        enterAddMode,
+        enterMoveMode,
+        exitMoveMode,
+        setHoveredPoint,
+        confirmPlacement,
       }}
     >
       {children}

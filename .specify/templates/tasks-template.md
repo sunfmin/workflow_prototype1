@@ -85,8 +85,10 @@ description: "Task list template for feature implementation"
 ### E2E Tests for User Story 1 (MANDATORY)
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **Test names MUST reference acceptance scenario IDs from spec.md (e.g., "US1-AS1: [scenario description]")**
 
-- [ ] T011 [P] [US1] E2E test for [user journey] in tests/e2e/[feature].spec.ts
+- [ ] T011 [P] [US1] E2E test "US1-AS1: [scenario description]" in tests/e2e/[feature].spec.ts
+- [ ] T012 [P] [US1] E2E test "US1-AS2: [scenario description]" in tests/e2e/[feature].spec.ts
 
 ### Implementation for User Story 1
 

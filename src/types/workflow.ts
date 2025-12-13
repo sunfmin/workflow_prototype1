@@ -95,3 +95,21 @@ export interface ActionHistory {
   present: WorkflowState;
   future: WorkflowState[];
 }
+
+// Move Mode Types
+export type MoveModeType = 'add' | 'move';
+
+export interface InsertionPoint {
+  id: string;                    // Unique identifier for this insertion point
+  parentId: string | undefined;  // undefined = top level, otherwise block ID
+  section?: string;              // 'then' | 'else' | 'try' | 'catch' | 'case:caseId' | 'default'
+  position: number;              // Index within parent container
+}
+
+export interface MoveMode {
+  active: boolean;
+  type: MoveModeType;
+  blockType?: BlockType;         // For 'add' mode - which block type to add
+  blockId?: string;              // For 'move' mode - which block is being moved
+  hoveredPoint: InsertionPoint | null;  // Currently hovered insertion point
+}

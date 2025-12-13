@@ -1,42 +1,58 @@
 import { test, expect } from '@playwright/test';
 import { navigateToEditor } from './utils/test-helpers';
 
-test.describe('Block Move', () => {
+test.describe('Block Add via Click', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => localStorage.clear());
     await navigateToEditor(page);
-    // Wait for seeded workflow to load
-    await page.waitForSelector('[data-block-id]');
+    // Wait for canvas to load
+    await page.waitForSelector('[data-testid="canvas"]');
   });
 
-  test('should show insertion zones when dragging a block', async ({ page }) => {
-    // Get any draggable block
-    const draggableBlock = page.locator('[data-block-id][draggable="true"]').first();
-    await expect(draggableBlock).toBeVisible();
+  test('should add a block when clicking sidebar item', async ({ page }) => {
+    // Get initial block count
+    const initialBlocks = await page.locator('[data-block-id]').count();
     
-    const box = await draggableBlock.boundingBox();
-    if (!box) throw new Error('Block not found');
+    // Click on Set Variable block in sidebar
+    const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
+    await expect(setVariableItem).toBeVisible();
+    await setVariableItem.click();
     
-    // Start dragging the block
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 150, { steps: 5 });
-    
-    // Check if insertion zones appear
-    const insertionZone = page.locator('[data-testid^="insertion-zone-"]');
-    await expect(insertionZone.first()).toBeVisible({ timeout: 3000 });
-    
-    await page.mouse.up();
+    // Verify a new block was added
+    await expect(page.locator('[data-block-id]')).toHaveCount(initialBlocks + 1);
   });
 
-  test('should have draggable blocks', async ({ page }) => {
-    // Verify blocks have draggable attribute
-    const blocks = page.locator('[data-block-id][draggable="true"]');
-    await expect(blocks.first()).toBeVisible();
+  test('should add different block types', async ({ page }) => {
+    // Add a Print block
+    const printItem = page.locator('[data-testid="block-item-print"]');
+    await expect(printItem).toBeVisible();
+    await printItem.click();
     
-    // Count draggable blocks
-    const count = await blocks.count();
-    expect(count).toBeGreaterThan(0);
+    // Verify Print block was added
+    const printBlocks = page.locator('[data-block-id]').filter({ hasText: 'Print' });
+    await expect(printBlocks.first()).toBeVisible();
+  });
+
+  test('should add control blocks', async ({ page }) => {
+    // Add an If/Else block
+    const ifElseItem = page.locator('[data-testid="block-item-if-else"]');
+    await expect(ifElseItem).toBeVisible();
+    await ifElseItem.click();
+    
+    // Verify If/Else block was added
+    const ifElseBlocks = page.locator('[data-block-id]').filter({ hasText: 'If' });
+    await expect(ifElseBlocks.first()).toBeVisible();
+  });
+
+  test('blocks should be clickable (not draggable)', async ({ page }) => {
+    // Verify blocks don't have draggable attribute
+    const blocks = page.locator('[data-block-id]');
+    const firstBlock = blocks.first();
+    await expect(firstBlock).toBeVisible();
+    
+    // Check that draggable attribute is not present
+    const draggable = await firstBlock.getAttribute('draggable');
+    expect(draggable).toBeNull();
   });
 });

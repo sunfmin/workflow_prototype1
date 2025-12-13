@@ -5,7 +5,8 @@ interface BlockCategoryProps {
   name: string;
   color: string;
   blocks: BlockType[];
-  onDragStart: (type: BlockType) => void;
+  onBlockClick: (type: BlockType) => void;
+  selectedBlockType?: BlockType | null;
 }
 
 const dotColors: Record<string, string> = {
@@ -14,7 +15,7 @@ const dotColors: Record<string, string> = {
   orange: 'bg-orange-500',
 };
 
-export function BlockCategory({ name, color, blocks, onDragStart }: BlockCategoryProps) {
+export function BlockCategory({ name, color, blocks, onBlockClick, selectedBlockType }: BlockCategoryProps) {
   return (
     <div>
       <h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3 px-1 flex items-center gap-2">
@@ -23,7 +24,7 @@ export function BlockCategory({ name, color, blocks, onDragStart }: BlockCategor
       </h3>
       <div className="space-y-2">
         {blocks.map((type) => (
-          <BlockItem key={type} type={type} onDragStart={onDragStart} />
+          <BlockItem key={type} type={type} onClick={onBlockClick} isSelected={selectedBlockType === type} />
         ))}
       </div>
     </div>

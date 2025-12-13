@@ -30,8 +30,8 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **US1-AS1**: **Given** [initial state], **When** [action], **Then** [expected outcome]
+2. **US1-AS2**: **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
@@ -45,7 +45,7 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **US2-AS1**: **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
@@ -59,7 +59,7 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **US3-AS1**: **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
