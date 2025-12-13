@@ -8,8 +8,9 @@ interface SwitchBlockProps {
 }
 
 export function SwitchBlock({ block }: SwitchBlockProps) {
-  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock, enterMoveMode, moveMode } = useWorkflow();
   const isSelected = selectedBlockId === block.id;
+  const isBeingMoved = moveMode.active && moveMode.type === 'move' && moveMode.blockId === block.id;
 
   const handleBlockClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -19,6 +20,11 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
     deleteBlock(block.id);
+  };
+
+  const handleMove = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    enterMoveMode(block.id);
   };
 
   const addCase = () => {
@@ -57,7 +63,7 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
   return (
     <div 
       onClick={handleBlockClick}
-      className={`flex flex-col w-full max-w-2xl relative z-10 cursor-pointer group/switch ${isSelected ? 'ring-2 ring-primary/20' : ''}`}
+      className={`flex flex-col w-full max-w-2xl relative z-10 cursor-pointer group/switch ${isSelected ? 'ring-2 ring-primary/20' : ''} ${isBeingMoved ? 'opacity-50 ring-2 ring-blue-500 rounded-lg' : ''}`}
       data-block-id={block.id}
     >
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-amber-400 dark:hover:border-amber-500 transition-colors cursor-pointer z-20">
@@ -81,6 +87,9 @@ export function SwitchBlock({ block }: SwitchBlockProps) {
           <button onClick={addCase} className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 px-2 py-1 rounded transition-colors">
             <span className="material-symbols-outlined text-[16px]">add</span>
             <span>Case</span>
+          </button>
+          <button onClick={handleMove} data-testid="move-block-button" className="opacity-0 group-hover/switch:opacity-100 text-neutral-400 hover:text-blue-600 transition-opacity" title="Move block">
+            <span className="material-symbols-outlined text-[18px]">open_with</span>
           </button>
           <button onClick={handleDelete} data-testid="delete-block-button" className="opacity-0 group-hover/switch:opacity-100 text-neutral-400 hover:text-rose-600 transition-opacity" title="Delete block">
             <span className="material-symbols-outlined text-[18px]">delete</span>

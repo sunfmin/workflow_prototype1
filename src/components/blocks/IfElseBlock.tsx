@@ -7,8 +7,9 @@ interface IfElseBlockProps {
 }
 
 export function IfElseBlock({ block }: IfElseBlockProps) {
-  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
+  const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock, enterMoveMode, moveMode } = useWorkflow();
   const isSelected = selectedBlockId === block.id;
+  const isBeingMoved = moveMode.active && moveMode.type === 'move' && moveMode.blockId === block.id;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -18,6 +19,11 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
     deleteBlock(block.id);
+  };
+
+  const handleMove = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    enterMoveMode(block.id);
   };
 
   if (block.collapsed) {
@@ -56,7 +62,7 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
 
   return (
     <div 
-      className="flex flex-col w-full max-w-2xl relative z-10 cursor-pointer group/ifelse" 
+      className={`flex flex-col w-full max-w-2xl relative z-10 cursor-pointer group/ifelse ${isBeingMoved ? 'opacity-50 ring-2 ring-blue-500 rounded-lg' : ''}`}
       data-block-id={block.id}
       onClick={handleClick}
     >
@@ -78,6 +84,14 @@ export function IfElseBlock({ block }: IfElseBlockProps) {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            onClick={handleMove}
+            data-testid="move-block-button"
+            className="opacity-0 group-hover/ifelse:opacity-100 text-neutral-400 hover:text-blue-600 transition-opacity"
+            title="Move block"
+          >
+            <span className="material-symbols-outlined text-[18px]">open_with</span>
+          </button>
           <button
             onClick={handleDelete}
             data-testid="delete-block-button"

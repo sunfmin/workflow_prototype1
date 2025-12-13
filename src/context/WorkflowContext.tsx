@@ -59,7 +59,7 @@ interface WorkflowContextValue {
   enterMoveMode: (blockId: string) => void;
   exitMoveMode: () => void;
   setHoveredPoint: (point: InsertionPoint | null) => void;
-  confirmPlacement: () => void;
+  confirmPlacement: (point?: InsertionPoint) => void;
 }
 
 const WorkflowContext = createContext<WorkflowContextValue | null>(null);
@@ -620,10 +620,11 @@ export function WorkflowProvider({ children }: { children: ReactNode }) {
     setMoveMode((prev) => ({ ...prev, hoveredPoint: point }));
   }, []);
 
-  const confirmPlacement = useCallback(() => {
-    if (!moveMode.active || !moveMode.hoveredPoint) return;
+  const confirmPlacement = useCallback((point?: InsertionPoint) => {
+    const targetPoint = point || moveMode.hoveredPoint;
+    if (!moveMode.active || !targetPoint) return;
 
-    const { parentId, section, position } = moveMode.hoveredPoint;
+    const { parentId, section, position } = targetPoint;
     const targetParentId = parentId ? (section ? `${parentId}:${section}` : parentId) : undefined;
 
     if (moveMode.type === 'add' && moveMode.blockType) {

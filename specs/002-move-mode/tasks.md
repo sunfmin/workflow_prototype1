@@ -15,19 +15,19 @@
 
 **Purpose**: Remove all existing drag-and-drop functionality before implementing move mode
 
-- [ ] T001 Remove `draggable` attribute and drag handlers from `src/components/blocks/BaseBlock.tsx`
-- [ ] T002 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/IfElseBlock.tsx`
-- [ ] T003 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/SwitchBlock.tsx`
-- [ ] T004 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/ForEachBlock.tsx`
-- [ ] T005 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/TryCatchBlock.tsx`
-- [ ] T006 Remove drag handlers from `src/components/sidebar/BlockItem.tsx`
-- [ ] T007 Delete `src/components/blocks/InsertionDropZone.tsx`
-- [ ] T008 Remove InsertionDropZone imports and usage from `src/components/canvas/Canvas.tsx`
-- [ ] T009 Remove drag-related state (`isDraggingBlock`, `draggedBlockType`) from `src/components/canvas/Canvas.tsx`
-- [ ] T010 Remove `onDragStart`, `onDragEnd` props from `src/components/blocks/BlockRenderer.tsx`
-- [ ] T011 Update `src/App.tsx` to remove drag state passing
-- [ ] T012 Delete or update `tests/e2e/block-move.spec.ts` to remove drag-based tests
-- [ ] T013 Delete or update `tests/e2e/drag-drop.spec.ts` to remove drag-based tests
+- [x] T001 Remove `draggable` attribute and drag handlers from `src/components/blocks/BaseBlock.tsx`
+- [x] T002 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/IfElseBlock.tsx`
+- [x] T003 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/SwitchBlock.tsx`
+- [x] T004 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/ForEachBlock.tsx`
+- [x] T005 [P] Remove `draggable` attribute and drag handlers from `src/components/blocks/TryCatchBlock.tsx`
+- [x] T006 Remove drag handlers from `src/components/sidebar/BlockItem.tsx`
+- [x] T007 Delete `src/components/blocks/InsertionDropZone.tsx`
+- [x] T008 Remove InsertionDropZone imports and usage from `src/components/canvas/Canvas.tsx`
+- [x] T009 Remove drag-related state (`isDraggingBlock`, `draggedBlockType`) from `src/components/canvas/Canvas.tsx`
+- [x] T010 Remove `onDragStart`, `onDragEnd` props from `src/components/blocks/BlockRenderer.tsx`
+- [x] T011 Update `src/App.tsx` to remove drag state passing
+- [x] T012 Delete or update `tests/e2e/block-move.spec.ts` to remove drag-based tests
+- [x] T013 Delete or update `tests/e2e/drag-drop.spec.ts` to remove drag-based tests
 
 **Checkpoint**: All drag-and-drop code removed. App should still render but adding/moving blocks won't work yet.
 
@@ -37,11 +37,11 @@
 
 **Purpose**: Core infrastructure for move mode that MUST be complete before user stories
 
-- [ ] T014 Add `MoveMode` and `InsertionPoint` types to `src/types/workflow.ts`
-- [ ] T015 Add move mode state to WorkflowContext in `src/context/WorkflowContext.tsx`
-- [ ] T016 Add `enterAddMode`, `enterMoveMode`, `exitMoveMode`, `setHoveredPoint`, `confirmPlacement` actions to WorkflowContext
-- [ ] T017 Add keyboard listener for Escape key to exit move mode in `src/App.tsx`
-- [ ] T018 Create `src/components/canvas/InsertionIndicator.tsx` component (single horizontal line)
+- [x] T014 Add `MoveMode` and `InsertionPoint` types to `src/types/workflow.ts`
+- [x] T015 Add move mode state to WorkflowContext in `src/context/WorkflowContext.tsx`
+- [x] T016 Add `enterAddMode`, `enterMoveMode`, `exitMoveMode`, `setHoveredPoint`, `confirmPlacement` actions to WorkflowContext
+- [x] T017 Add keyboard listener for Escape key to exit move mode in `src/App.tsx`
+- [x] T018 Create `src/components/canvas/InsertionIndicator.tsx` component (single horizontal line)
 
 **Checkpoint**: Move mode infrastructure ready. User story implementation can begin.
 
@@ -61,12 +61,12 @@
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] Update `src/components/sidebar/BlockItem.tsx` to call `enterAddMode` on click instead of drag
-- [ ] T023 [US1] Update `src/components/sidebar/Sidebar.tsx` to show selected state when in add mode
-- [ ] T024 [US1] Add mouse move handler to `src/components/canvas/Canvas.tsx` to track cursor position
-- [ ] T025 [US1] Calculate insertion points and render InsertionIndicator in `src/components/canvas/Canvas.tsx`
-- [ ] T026 [US1] Add click handler to Canvas to call `confirmPlacement` when in add mode
-- [ ] T027 [US1] Implement `confirmPlacement` for add mode in WorkflowContext (create new block at hovered point)
+- [x] T022 [US1] Update `src/components/sidebar/BlockItem.tsx` to call `enterAddMode` on click instead of drag
+- [x] T023 [US1] Update `src/components/sidebar/Sidebar.tsx` to show selected state when in add mode
+- [x] T024 [US1] Add mouse move handler to `src/components/canvas/Canvas.tsx` to track cursor position
+- [x] T025 [US1] Calculate insertion points and render InsertionIndicator in `src/components/canvas/Canvas.tsx`
+- [x] T026 [US1] Add click handler to Canvas to call `confirmPlacement` when in add mode
+- [x] T027 [US1] Implement `confirmPlacement` for add mode in WorkflowContext (create new block at hovered point)
 
 **Checkpoint**: User Story 1 complete - can add blocks by clicking sidebar then clicking canvas
 
@@ -86,7 +86,7 @@
 
 ### Implementation for User Story 2
 
-- [ ] T031 [US2] Add "Move" button to `src/components/blocks/BaseBlock.tsx` that calls `enterMoveMode`
+- [x] T031 [US2] Add "Move" button to `src/components/blocks/BaseBlock.tsx` that calls `enterMoveMode`
 - [ ] T032 [P] [US2] Add "Move" button to `src/components/blocks/IfElseBlock.tsx`
 - [ ] T033 [P] [US2] Add "Move" button to `src/components/blocks/SwitchBlock.tsx`
 - [ ] T034 [P] [US2] Add "Move" button to `src/components/blocks/ForEachBlock.tsx`

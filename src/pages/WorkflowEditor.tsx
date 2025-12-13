@@ -11,7 +11,7 @@ import { executeWorkflow } from '../lib/workflow-executor';
 
 export default function WorkflowEditor() {
   const { id } = useParams<{ id: string }>();
-  const { workflow, switchWorkflow, moveMode, addBlock, exitMoveMode } = useWorkflow();
+  const { workflow, switchWorkflow, moveMode, enterAddMode, exitMoveMode } = useWorkflow();
 
   useEffect(() => {
     if (id && workflow.id !== id) {
@@ -23,10 +23,14 @@ export default function WorkflowEditor() {
   const [activePanel, setActivePanel] = useState<'console' | 'variables' | 'problems' | null>(null);
   const [consoleOutput, setConsoleOutput] = useState<string[]>([]);
 
-  // For now, clicking sidebar adds block immediately (simplified flow)
-  // Full move mode with insertion indicator will be added in next phase
+  // Click sidebar block to enter add mode - user then clicks canvas to place
   const handleBlockClick = (type: BlockType) => {
-    addBlock(type);
+    if (moveMode.active && moveMode.type === 'add' && moveMode.blockType === type) {
+      // Clicking same block type again exits add mode
+      exitMoveMode();
+    } else {
+      enterAddMode(type);
+    }
   };
 
   // Handle Escape key to cancel move mode

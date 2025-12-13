@@ -24,7 +24,7 @@ test.describe('Move Mode - Add Blocks via Click', () => {
     await page.waitForSelector('[data-testid="canvas"]');
   });
 
-  test('US1-AS1: Click block type adds block to workflow', async ({ page }) => {
+  test('US1-AS1: Click block type enters add mode, click canvas adds block', async ({ page }) => {
     // Given: the sidebar with block types is visible
     const initialBlocks = await page.locator('[data-block-id]').count();
     const setVariableItem = page.locator('[data-testid="block-item-set-variable"]');
@@ -32,6 +32,13 @@ test.describe('Move Mode - Add Blocks via Click', () => {
     
     // When: I click a block type (e.g., "Set Variable")
     await setVariableItem.click();
+    
+    // Then: add mode is active (insertion zones appear)
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await expect(insertionZone).toBeVisible();
+    
+    // When: I click on an insertion zone
+    await insertionZone.click();
     
     // Then: a new block of that type is added to the workflow
     await expect(page.locator('[data-block-id]')).toHaveCount(initialBlocks + 1);
@@ -42,10 +49,12 @@ test.describe('Move Mode - Add Blocks via Click', () => {
     const printItem = page.locator('[data-testid="block-item-print"]');
     await expect(printItem).toBeVisible();
     
-    // When: I click different block types
+    // When: I click a block type and then an insertion zone
     await printItem.click();
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await insertionZone.click();
     
-    // Then: each block type is correctly added to the workflow
+    // Then: the block type is correctly added to the workflow
     const printBlocks = page.locator('[data-block-id]').filter({ hasText: 'Print' });
     await expect(printBlocks.first()).toBeVisible();
   });
@@ -55,8 +64,10 @@ test.describe('Move Mode - Add Blocks via Click', () => {
     const ifElseItem = page.locator('[data-testid="block-item-if-else"]');
     await expect(ifElseItem).toBeVisible();
     
-    // When: I click a control block type (e.g., "If/Else")
+    // When: I click a control block type and then an insertion zone
     await ifElseItem.click();
+    const insertionZone = page.locator('[data-testid^="insertion-zone-"]').first();
+    await insertionZone.click();
     
     // Then: the control block is added with its nested structure
     const ifElseBlocks = page.locator('[data-block-id]').filter({ hasText: 'If' });
