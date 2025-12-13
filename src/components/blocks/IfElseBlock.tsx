@@ -8,9 +8,11 @@ interface IfElseBlockProps {
   block: IfElseBlockType;
   onDropToZone?: (parentId: string) => void;
   isDragging?: boolean;
+  onDragStart?: (blockId: string) => void;
+  onDragEnd?: () => void;
 }
 
-export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProps) {
+export function IfElseBlock({ block, onDropToZone, isDragging, onDragStart, onDragEnd }: IfElseBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const [isHovered, setIsHovered] = useState(false);
   const isSelected = selectedBlockId === block.id;
@@ -24,6 +26,12 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
     deleteBlock(block.id);
+  };
+
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData('blockId', block.id);
+    e.dataTransfer.effectAllowed = 'move';
+    onDragStart?.(block.id);
   };
 
   if (block.collapsed) {
@@ -62,7 +70,10 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
 
   return (
     <div 
-      className="flex flex-col w-full max-w-2xl relative z-10" 
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
+      className="flex flex-col w-full max-w-2xl relative z-10 cursor-grab active:cursor-grabbing" 
       data-block-id={block.id}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -87,12 +98,6 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={() => toggleCollapse(block.id)}
-            className="text-neutral-400 hover:text-blue-500"
-          >
-            <span className="material-symbols-outlined text-[18px]">remove</span>
-          </button>
-          <button
             onClick={handleDelete}
             data-testid="delete-block-button"
             className="text-neutral-400 hover:text-rose-600"
@@ -104,12 +109,12 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
       </div>
 
       {/* Then branch */}
-      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-5">
-        <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-5">
+        <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
         {block.thenBlocks.map((childBlock) => (
           <div key={childBlock.id} className="relative group/nested">
-            <div className="absolute -left-5 top-6 w-5 connector-solid"></div>
-            <div className="absolute -left-5 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+            <div className="absolute -left-12 top-6 w-12 connector-solid"></div>
+            <div className="absolute -left-12 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
@@ -137,12 +142,12 @@ export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProp
           </div>
 
           {/* Else branch */}
-          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-4">
-            <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-4">
+            <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
             {block.elseBlocks.map((childBlock) => (
               <div key={childBlock.id} className="relative group/nested">
-                <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
-                <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+                <div className="absolute -left-12 top-5 w-12 connector-solid"></div>
+                <div className="absolute -left-12 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}

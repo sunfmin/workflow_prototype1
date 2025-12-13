@@ -8,9 +8,11 @@ interface ForEachBlockProps {
   block: ForEachBlockType;
   onDropToZone?: (parentId: string) => void;
   isDragging?: boolean;
+  onDragStart?: (blockId: string) => void;
+  onDragEnd?: () => void;
 }
 
-export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockProps) {
+export function ForEachBlock({ block, onDropToZone, isDragging, onDragStart, onDragEnd }: ForEachBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const [isHovered, setIsHovered] = useState(false);
   const isSelected = selectedBlockId === block.id;
@@ -19,6 +21,12 @@ export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockPr
   const handleBlockClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     selectBlock(block.id);
+  };
+
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData('blockId', block.id);
+    e.dataTransfer.effectAllowed = 'move';
+    onDragStart?.(block.id);
   };
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -49,7 +57,16 @@ export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockPr
   }
 
   return (
-    <div className="flex flex-col w-full" data-block-id={block.id}>
+    <div 
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleBlockClick}
+      className={`flex flex-col w-full cursor-grab active:cursor-grabbing ${isSelected ? 'ring-2 ring-primary/20' : ''}`}
+      data-block-id={block.id}
+    >
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between hover:border-purple-400 transition-colors">
         <div className="flex items-center gap-3">
           <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[18px]">repeat</span>
@@ -69,21 +86,18 @@ export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockPr
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-purple-500">
-            <span className="material-symbols-outlined text-[18px]">remove</span>
-          </button>
           <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
       </div>
 
-      <div className="relative flex flex-col bg-white/50 dark:bg-neutral-800/30 border-x border-neutral-200 dark:border-neutral-700 pl-8 pr-2 py-3 gap-3">
-        <div className="absolute left-4 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-white/50 dark:bg-neutral-800/30 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-5">
+        <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
         {block.blocks.map((childBlock) => (
           <div key={childBlock.id} className="relative group/nested-leaf">
-            <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
-            <div className="absolute -left-4 top-4 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-white dark:ring-neutral-800 z-10"></div>
+            <div className="absolute -left-12 top-6 w-12 connector-solid"></div>
+            <div className="absolute -left-12 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-white dark:ring-neutral-800 z-10"></div>
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}

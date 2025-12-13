@@ -11,7 +11,7 @@ interface CanvasProps {
 
 export function Canvas({ draggedBlockType, onDropToZone }: CanvasProps) {
   const isDragging = draggedBlockType !== null;
-  const { workflow, addBlock, selectBlock } = useWorkflow();
+  const { workflow, addBlock, selectBlock, toggleCollapse } = useWorkflow();
 
   const handleCanvasClick = (e: React.MouseEvent) => {
     // Only deselect if clicking directly on canvas, not on a block
@@ -46,7 +46,8 @@ export function Canvas({ draggedBlockType, onDropToZone }: CanvasProps) {
               <div className="absolute left-8 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-[#f7f7f7] dark:ring-[#141414] z-10"></div>
             ) : (
               <button
-                aria-label="Collapse block"
+                onClick={() => toggleCollapse(block.id)}
+                aria-label={block.collapsed ? 'Expand block' : 'Collapse block'}
                 className="absolute left-8 top-6 w-7 h-7 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white dark:bg-[#252525] border-2 border-neutral-300 dark:border-neutral-600 text-neutral-500 dark:text-neutral-400 flex items-center justify-center hover:border-blue-500 hover:text-blue-500 dark:hover:border-blue-400 dark:hover:text-blue-400 z-20 shadow-sm transition-all"
               >
                 <span className="material-symbols-outlined text-[18px] font-bold">

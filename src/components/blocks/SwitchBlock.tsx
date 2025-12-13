@@ -9,9 +9,11 @@ interface SwitchBlockProps {
   block: SwitchBlockType;
   onDropToZone?: (parentId: string) => void;
   isDragging?: boolean;
+  onDragStart?: (blockId: string) => void;
+  onDragEnd?: () => void;
 }
 
-export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProps) {
+export function SwitchBlock({ block, onDropToZone, isDragging, onDragStart, onDragEnd }: SwitchBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const [isHovered, setIsHovered] = useState(false);
   const isSelected = selectedBlockId === block.id;
@@ -20,6 +22,12 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
   const handleBlockClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     selectBlock(block.id);
+  };
+
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData('blockId', block.id);
+    e.dataTransfer.effectAllowed = 'move';
+    onDragStart?.(block.id);
   };
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -61,7 +69,16 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
+    <div 
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleBlockClick}
+      className={`flex flex-col w-full max-w-2xl relative z-10 cursor-grab active:cursor-grabbing ${isSelected ? 'ring-2 ring-primary/20' : ''}`}
+      data-block-id={block.id}
+    >
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-amber-400 dark:hover:border-amber-500 transition-colors cursor-pointer z-20">
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-amber-100 dark:bg-amber-900/30">
@@ -83,9 +100,6 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
           <button onClick={addCase} className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 px-2 py-1 rounded transition-colors">
             <span className="material-symbols-outlined text-[16px]">add</span>
             <span>Case</span>
-          </button>
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-amber-500">
-            <span className="material-symbols-outlined text-[18px]">remove</span>
           </button>
           <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
             <span className="material-symbols-outlined text-[18px]">close</span>
@@ -109,12 +123,12 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
               <span className="material-symbols-outlined text-[16px]">delete</span>
             </button>
           </div>
-          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-4">
-            <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-4">
+            <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
             {switchCase.blocks.map((childBlock) => (
               <div key={childBlock.id} className="relative group/nested">
-                <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
-                <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+                <div className="absolute -left-12 top-5 w-12 connector-solid"></div>
+                <div className="absolute -left-12 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
@@ -141,12 +155,12 @@ export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProp
               <span className="material-symbols-outlined text-[16px]">delete</span>
             </button>
           </div>
-          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-4">
-            <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+          <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-4">
+            <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
             {block.defaultBlocks.map((childBlock) => (
               <div key={childBlock.id} className="relative group/nested">
-                <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
-                <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+                <div className="absolute -left-12 top-5 w-12 connector-solid"></div>
+                <div className="absolute -left-12 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
                 <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}

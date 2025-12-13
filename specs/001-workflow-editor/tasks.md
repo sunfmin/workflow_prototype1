@@ -204,7 +204,7 @@
 
 ## Phase 9: User Story 7 - Move and Reorder Blocks (Priority: P2)
 
-**Goal**: Users can drag existing blocks to reorder them or move them into/out of control structures
+**Goal**: Users can drag existing blocks (including nested control blocks) to reorder them or move them into/out of control structures
 
 **Independent Test**: Drag an existing block to a new position and verify it moves correctly
 
@@ -221,8 +221,11 @@
 - [x] T079 [US7] Implement moveBlock action in WorkflowContext to handle position changes
 - [ ] T080 [US7] Add visual drag preview when moving blocks
 - [x] T081 [US7] Hide drop zones when not actively dragging to reduce visual noise
+- [x] T082a [US7] Make control blocks (IfElse, Switch, ForEach, TryCatch) draggable
+- [x] T082b [US7] Allow nested control blocks to be moved into other control structures
+- [ ] T082c [US7] Prevent circular nesting (block cannot be dropped into itself)
 
-**Checkpoint**: User Story 7 complete - users can reorganize workflow blocks
+**Checkpoint**: User Story 7 complete - users can reorganize workflow blocks including nested control blocks
 
 ---
 
@@ -234,21 +237,21 @@
 
 ### E2E Tests for User Story 8
 
-- [x] T082 [P] [US8] E2E test for workflow list page display in `tests/e2e/workflow-crud.spec.ts`
-- [x] T083 [P] [US8] E2E test for creating new workflow from list page in `tests/e2e/workflow-crud.spec.ts`
-- [x] T084 [P] [US8] E2E test for navigating to editor from list in `tests/e2e/workflow-crud.spec.ts`
-- [ ] T085 [P] [US8] E2E test for deleting workflow from list in `tests/e2e/workflow-crud.spec.ts`
-- [x] T086 [P] [US8] E2E test for back navigation from editor to list in `tests/e2e/workflow-crud.spec.ts`
+- [x] T083 [P] [US8] E2E test for workflow list page display in `tests/e2e/workflow-crud.spec.ts`
+- [x] T084 [P] [US8] E2E test for creating new workflow from list page in `tests/e2e/workflow-crud.spec.ts`
+- [x] T085 [P] [US8] E2E test for navigating to editor from list in `tests/e2e/workflow-crud.spec.ts`
+- [ ] T086 [P] [US8] E2E test for deleting workflow from list in `tests/e2e/workflow-crud.spec.ts`
+- [x] T087 [P] [US8] E2E test for back navigation from editor to list in `tests/e2e/workflow-crud.spec.ts`
 
 ### Implementation for User Story 8
 
-- [x] T087 [US8] Create WorkflowListPage component in `src/pages/WorkflowListPage.tsx`
-- [x] T088 [US8] Create WorkflowCard component in `src/components/workflow/WorkflowCard.tsx`
-- [x] T089 [US8] Add route for workflow list page (/) and editor page (/workflow/:id)
-- [x] T090 [US8] Update App.tsx with React Router routes
-- [x] T091 [US8] Add back/home button to editor header for navigation
-- [x] T092 [US8] Remove workflow dropdown from sidebar (replaced by list page)
-- [ ] T093 [US8] Add workflow rename functionality on list page
+- [x] T088 [US8] Create WorkflowListPage component in `src/pages/WorkflowListPage.tsx`
+- [x] T089 [US8] Create WorkflowCard component in `src/components/workflow/WorkflowCard.tsx`
+- [x] T090 [US8] Add route for workflow list page (/) and editor page (/workflow/:id)
+- [x] T091 [US8] Update App.tsx with React Router routes
+- [x] T092 [US8] Add back/home button to editor header for navigation
+- [x] T093 [US8] Remove workflow dropdown from sidebar (replaced by list page)
+- [ ] T094 [US8] Add workflow rename functionality on list page
 
 **Checkpoint**: User Story 8 complete - users can manage workflows from dedicated page
 
@@ -280,16 +283,43 @@
 
 ---
 
-## Phase 12: Polish & Cross-Cutting Concerns
+## Phase 12: Guide Line Fold/Unfold and Consistent Indentation
+
+**Goal**: Move collapse/expand controls to left guide line and standardize indentation width
+
+**Independent Test**: Click +/- on guide line to fold/unfold blocks, verify consistent indentation at all levels
+
+### E2E Tests for Guide Line Controls
+
+- [ ] T108 [P] E2E test for fold/unfold via guide line click in `tests/e2e/block-operations.spec.ts`
+- [ ] T109 [P] E2E test for consistent indentation width in `tests/e2e/block-operations.spec.ts`
+
+### Implementation for Guide Line Controls
+
+- [x] T110 Remove collapse/expand button from control block headers
+- [x] T111 Add +/- collapse button to left guide line in Canvas.tsx
+- [x] T112 Style guide line collapse button to match design (circular, positioned on tree line)
+- [x] T113 Wire guide line button click to toggleCollapse action
+- [x] T114 Standardize indentation width: use same pl-X value for all nesting levels
+- [x] T115 Update IfElseBlock indentation to match outer canvas indentation
+- [x] T116 Update SwitchBlock indentation to match outer canvas indentation
+- [x] T117 Update ForEachBlock indentation to match outer canvas indentation
+- [x] T118 Update TryCatchBlock indentation to match outer canvas indentation
+
+**Checkpoint**: Guide line controls complete - fold/unfold on guide line, consistent indentation
+
+---
+
+## Phase 13: Polish & Cross-Cutting Concerns
 
 **Purpose**: Final improvements affecting multiple user stories
 
-- [ ] T104 [P] Add dark mode toggle and persist theme preference
-- [x] T105 [P] Add custom scrollbar styling matching design.html
-- [x] T106 [P] Add Material Symbols icons via Google Fonts
-- [x] T095 Verify all E2E tests pass with `pnpm test:e2e`
-- [x] T096 Run quickstart.md validation - verify setup steps work
-- [ ] T097 Final code cleanup and remove unused imports
+- [ ] T119 [P] Add dark mode toggle and persist theme preference
+- [x] T120 [P] Add custom scrollbar styling matching design.html
+- [x] T121 [P] Add Material Symbols icons via Google Fonts
+- [x] T122 Verify all E2E tests pass with `pnpm test:e2e`
+- [x] T123 Run quickstart.md validation - verify setup steps work
+- [ ] T124 Final code cleanup and remove unused imports
 
 ---
 
@@ -358,7 +388,7 @@
 
 ## Summary
 
-- **Total Tasks**: 106
+- **Total Tasks**: 124
 - **Phase 1 (Setup)**: 6 tasks
 - **Phase 2 (Foundational)**: 11 tasks
 - **Phase 3 (US1)**: 14 tasks
@@ -367,10 +397,11 @@
 - **Phase 6 (US4)**: 11 tasks
 - **Phase 7 (US5)**: 8 tasks
 - **Phase 8 (US6)**: 5 tasks
-- **Phase 9 (US7 - Move Blocks)**: 8 tasks
+- **Phase 9 (US7 - Move Blocks)**: 11 tasks
 - **Phase 10 (US8 - Workflow List Page)**: 12 tasks
 - **Phase 11 (US9 - Block Selection)**: 10 tasks
-- **Phase 12 (Polish)**: 6 tasks
+- **Phase 12 (Guide Line Controls)**: 12 tasks
+- **Phase 13 (Polish)**: 6 tasks
 
 **MVP Scope**: Phases 1-4 (US1 + US2) = 39 tasks
-**Full Feature Scope**: Phases 1-12 = 106 tasks
+**Full Feature Scope**: Phases 1-13 = 124 tasks

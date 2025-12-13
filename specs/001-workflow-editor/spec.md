@@ -90,7 +90,7 @@ A user wants to undo/redo changes, save their work, and manage the workflow life
 
 ### User Story 7 - Move and Reorder Blocks (Priority: P2)
 
-A user wants to reorganize their workflow by moving blocks to different positions. They can drag existing blocks to reorder them or move them into/out of control structures.
+A user wants to reorganize their workflow by moving blocks to different positions. They can drag existing blocks (including control blocks like If/Else, Switch, etc.) to reorder them or move them into/out of other control structures.
 
 **Why this priority**: Essential for workflow editing - users need to reorganize blocks as they refine their logic.
 
@@ -102,6 +102,8 @@ A user wants to reorganize their workflow by moving blocks to different position
 2. **Given** a block outside a control structure, **When** the user drags it into an If/Else branch, **Then** the block moves inside the control structure
 3. **Given** a block inside a control structure, **When** the user drags it outside, **Then** the block moves to the top level of the workflow
 4. **Given** a block is being dragged, **When** hovering over valid drop zones, **Then** visual indicators show where the block will be placed
+5. **Given** a nested control block (e.g., If/Else inside another If/Else), **When** the user drags it to another control structure, **Then** the entire nested block moves with all its children
+6. **Given** a control block at top level, **When** the user drags it into another control block's branch, **Then** the control block becomes nested inside the target
 
 ---
 
@@ -125,16 +127,18 @@ A user wants to create, view, switch between, and delete multiple workflows. The
 
 ### User Story 6 - Collapse and Expand Blocks (Priority: P3)
 
-A user wants to collapse complex nested blocks to reduce visual clutter and focus on specific parts of the workflow.
+A user wants to collapse complex nested blocks to reduce visual clutter and focus on specific parts of the workflow. The collapse/expand controls are located on the left guide line (tree connector), not on the block header.
 
 **Why this priority**: Improves usability for complex workflows but not essential for basic functionality.
 
-**Independent Test**: Can be fully tested by clicking the collapse button on a block and verifying the nested content is hidden.
+**Independent Test**: Can be fully tested by clicking the +/- button on the guide line and verifying the nested content is hidden/shown.
 
 **Acceptance Scenarios**:
 
-1. **Given** an expanded control block with nested content, **When** the user clicks the collapse button, **Then** the nested content is hidden and the block shows a collapsed state
-2. **Given** a collapsed block, **When** the user clicks the expand button, **Then** the nested content becomes visible again
+1. **Given** an expanded control block with nested content, **When** the user clicks the "-" button on the left guide line, **Then** the nested content is hidden and the block shows a collapsed state
+2. **Given** a collapsed block, **When** the user clicks the "+" button on the left guide line, **Then** the nested content becomes visible again
+3. **Given** a control block on the canvas, **When** viewing the block, **Then** the collapse/expand button appears on the left guide line (not on the block header)
+4. **Given** multiple nesting levels, **When** viewing the workflow, **Then** all indentation widths are consistent (same width at all nesting levels)
 
 ---
 
@@ -181,7 +185,7 @@ A user wants to select blocks by clicking on them to perform actions like viewin
 - **FR-009**: System MUST support nesting blocks within control structures with visual indentation
 - **FR-010**: System MUST display a Start block as the workflow entry point
 - **FR-011**: System MUST provide an "Add next block" placeholder for adding blocks at the end of sequences
-- **FR-012**: System MUST support collapsing and expanding control blocks
+- **FR-012**: System MUST support collapsing and expanding control blocks via +/- buttons on the left guide line
 - **FR-013**: System MUST provide Undo and Redo functionality
 - **FR-014**: System MUST provide a "Run Workflow" action to execute the workflow
 - **FR-015**: System MUST display workflow status (Ready, Running, Error) in the footer
@@ -204,6 +208,9 @@ A user wants to select blocks by clicking on them to perform actions like viewin
 - **FR-032**: System MUST show a visual highlight on selected blocks
 - **FR-033**: System MUST show drop zones on hover over control blocks (not always visible)
 - **FR-034**: System MUST deselect blocks when clicking elsewhere on the canvas
+- **FR-035**: System MUST support moving nested control blocks (e.g., If/Else) into other control structures
+- **FR-036**: System MUST display collapse/expand controls (+/-) on the left guide line, not on block headers
+- **FR-037**: System MUST use consistent indentation width for all nesting levels (outer and inner guide lines same width)
 
 ### Key Entities
 

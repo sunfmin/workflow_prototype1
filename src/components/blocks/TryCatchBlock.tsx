@@ -8,9 +8,11 @@ interface TryCatchBlockProps {
   block: TryCatchBlockType;
   onDropToZone?: (parentId: string) => void;
   isDragging?: boolean;
+  onDragStart?: (blockId: string) => void;
+  onDragEnd?: () => void;
 }
 
-export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlockProps) {
+export function TryCatchBlock({ block, onDropToZone, isDragging, onDragStart, onDragEnd }: TryCatchBlockProps) {
   const { toggleCollapse, deleteBlock, selectedBlockId, selectBlock } = useWorkflow();
   const [isHovered, setIsHovered] = useState(false);
   const isSelected = selectedBlockId === block.id;
@@ -21,7 +23,11 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
     selectBlock(block.id);
   };
 
-  void isSelected; void setIsHovered; void handleBlockClick; // Used for hover/selection
+  const handleDragStart = (e: React.DragEvent) => {
+    e.dataTransfer.setData('blockId', block.id);
+    e.dataTransfer.effectAllowed = 'move';
+    onDragStart?.(block.id);
+  };
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -53,7 +59,16 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
   }
 
   return (
-    <div className="flex flex-col w-full max-w-2xl relative z-10" data-block-id={block.id}>
+    <div 
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={handleBlockClick}
+      className={`flex flex-col w-full max-w-2xl relative z-10 cursor-grab active:cursor-grabbing ${isSelected ? 'ring-2 ring-primary/20' : ''}`}
+      data-block-id={block.id}
+    >
       <div className="bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-t-lg shadow-sm p-3 flex items-center justify-between w-full hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer z-10">
         <div className="flex items-center gap-3">
           <div className="p-1 rounded bg-rose-100 dark:bg-rose-900/30">
@@ -65,9 +80,6 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => toggleCollapse(block.id)} className="text-neutral-400 hover:text-rose-500">
-            <span className="material-symbols-outlined text-[18px]">remove</span>
-          </button>
           <button onClick={handleDelete} data-testid="delete-block-button" className="text-neutral-400 hover:text-rose-600" title="Delete block">
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -75,12 +87,12 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
       </div>
 
       {/* Try block */}
-      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-5">
-        <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-5">
+        <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
         {block.tryBlocks.map((childBlock) => (
           <div key={childBlock.id} className="relative group/nested">
-            <div className="absolute -left-5 top-6 w-5 connector-solid"></div>
-            <div className="absolute -left-5 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+            <div className="absolute -left-12 top-6 w-12 connector-solid"></div>
+            <div className="absolute -left-12 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
@@ -99,12 +111,12 @@ export function TryCatchBlock({ block, onDropToZone, isDragging }: TryCatchBlock
       </div>
 
       {/* Catch block */}
-      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-10 pr-4 py-5 gap-4">
-        <div className="absolute left-5 top-0 bottom-0 indent-guide"></div>
+      <div className="relative flex flex-col bg-neutral-50/80 dark:bg-neutral-900/40 border-x border-neutral-200 dark:border-neutral-700 pl-20 pr-4 py-5 gap-4">
+        <div className="absolute left-8 top-0 bottom-0 indent-guide"></div>
         {block.catchBlocks.map((childBlock) => (
           <div key={childBlock.id} className="relative group/nested">
-            <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
-            <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
+            <div className="absolute -left-12 top-5 w-12 connector-solid"></div>
+            <div className="absolute -left-12 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
             <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
