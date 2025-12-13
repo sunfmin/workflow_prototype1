@@ -7,9 +7,10 @@ import { v4 as uuidv4 } from 'uuid';
 interface SwitchBlockProps {
   block: SwitchBlockType;
   onDropToZone?: (parentId: string) => void;
+  isDragging?: boolean;
 }
 
-export function SwitchBlock({ block, onDropToZone }: SwitchBlockProps) {
+export function SwitchBlock({ block, onDropToZone, isDragging }: SwitchBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -105,11 +106,11 @@ export function SwitchBlock({ block, onDropToZone }: SwitchBlockProps) {
               <div key={childBlock.id} className="relative group/nested">
                 <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
                 <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
+                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && (
-              <DropZone parentId={`${block.id}:case:${switchCase.id}`} onDrop={onDropToZone} label={`Drop in Case "${switchCase.value}"`} />
+            {onDropToZone && isDragging && (
+              <DropZone parentId={`${block.id}:case:${switchCase.id}`} onDrop={onDropToZone} label={`Drop in Case`} />
             )}
           </div>
         </div>
@@ -137,10 +138,10 @@ export function SwitchBlock({ block, onDropToZone }: SwitchBlockProps) {
               <div key={childBlock.id} className="relative group/nested">
                 <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
                 <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
+                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && (
+            {onDropToZone && isDragging && (
               <DropZone parentId={`${block.id}:default`} onDrop={onDropToZone} label="Drop in Default" />
             )}
           </div>

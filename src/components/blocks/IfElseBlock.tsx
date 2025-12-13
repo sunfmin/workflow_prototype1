@@ -6,9 +6,10 @@ import { DropZone } from './DropZone';
 interface IfElseBlockProps {
   block: IfElseBlockType;
   onDropToZone?: (parentId: string) => void;
+  isDragging?: boolean;
 }
 
-export function IfElseBlock({ block, onDropToZone }: IfElseBlockProps) {
+export function IfElseBlock({ block, onDropToZone, isDragging }: IfElseBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -94,11 +95,11 @@ export function IfElseBlock({ block, onDropToZone }: IfElseBlockProps) {
           <div key={childBlock.id} className="relative group/nested">
             <div className="absolute -left-5 top-6 w-5 connector-solid"></div>
             <div className="absolute -left-5 top-6 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
+            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && (
-          <DropZone parentId={`${block.id}:then`} onDrop={onDropToZone} label="Drop block in Then" />
+        {onDropToZone && isDragging && (
+          <DropZone parentId={`${block.id}:then`} onDrop={onDropToZone} label="Drop in Then" />
         )}
       </div>
 
@@ -127,11 +128,11 @@ export function IfElseBlock({ block, onDropToZone }: IfElseBlockProps) {
               <div key={childBlock.id} className="relative group/nested">
                 <div className="absolute -left-5 top-5 w-5 connector-solid"></div>
                 <div className="absolute -left-5 top-5 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-50 dark:ring-neutral-900 z-10"></div>
-                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
+                <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
               </div>
             ))}
-            {onDropToZone && (
-              <DropZone parentId={`${block.id}:else`} onDrop={onDropToZone} label="Drop block in Else" />
+            {onDropToZone && isDragging && (
+              <DropZone parentId={`${block.id}:else`} onDrop={onDropToZone} label="Drop in Else" />
             )}
           </div>
         </>

@@ -6,9 +6,10 @@ import { DropZone } from './DropZone';
 interface ForEachBlockProps {
   block: ForEachBlockType;
   onDropToZone?: (parentId: string) => void;
+  isDragging?: boolean;
 }
 
-export function ForEachBlock({ block, onDropToZone }: ForEachBlockProps) {
+export function ForEachBlock({ block, onDropToZone, isDragging }: ForEachBlockProps) {
   const { updateBlock, toggleCollapse, deleteBlock } = useWorkflow();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -74,11 +75,11 @@ export function ForEachBlock({ block, onDropToZone }: ForEachBlockProps) {
           <div key={childBlock.id} className="relative group/nested-leaf">
             <div className="absolute -left-4 top-4 w-4 connector-solid"></div>
             <div className="absolute -left-4 top-4 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-white dark:ring-neutral-800 z-10"></div>
-            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} />
+            <BlockRenderer block={childBlock} onDropToZone={onDropToZone} isDragging={isDragging} />
           </div>
         ))}
-        {onDropToZone && (
-          <DropZone parentId={block.id} onDrop={onDropToZone} label="Drop in For Each" />
+        {onDropToZone && isDragging && (
+          <DropZone parentId={block.id} onDrop={onDropToZone} label="Drop in Loop" />
         )}
       </div>
 

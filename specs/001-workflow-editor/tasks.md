@@ -202,16 +202,66 @@
 
 ---
 
-## Phase 9: Polish & Cross-Cutting Concerns
+## Phase 9: User Story 7 - Move and Reorder Blocks (Priority: P2)
+
+**Goal**: Users can drag existing blocks to reorder them or move them into/out of control structures
+
+**Independent Test**: Drag an existing block to a new position and verify it moves correctly
+
+### E2E Tests for User Story 7
+
+- [ ] T074 [P] [US7] E2E test for reordering blocks at top level in `tests/e2e/block-move.spec.ts`
+- [ ] T075 [P] [US7] E2E test for moving block into control structure in `tests/e2e/block-move.spec.ts`
+- [ ] T076 [P] [US7] E2E test for moving block out of control structure in `tests/e2e/block-move.spec.ts`
+
+### Implementation for User Story 7
+
+- [ ] T077 [US7] Make existing blocks draggable with drag handle
+- [ ] T078 [US7] Add insertion drop zones between blocks (show only when dragging)
+- [ ] T079 [US7] Implement moveBlock action in WorkflowContext to handle position changes
+- [ ] T080 [US7] Add visual drag preview when moving blocks
+- [ ] T081 [US7] Hide drop zones when not actively dragging to reduce visual noise
+
+**Checkpoint**: User Story 7 complete - users can reorganize workflow blocks
+
+---
+
+## Phase 10: User Story 8 - Manage Multiple Workflows (Priority: P2)
+
+**Goal**: Users can create, view, switch between, and delete multiple workflows
+
+**Independent Test**: Create a new workflow, switch to it, verify it loads correctly
+
+### E2E Tests for User Story 8
+
+- [x] T082 [P] [US8] E2E test for workflow list display in `tests/e2e/workflow-crud.spec.ts`
+- [x] T083 [P] [US8] E2E test for creating new workflow in `tests/e2e/workflow-crud.spec.ts`
+- [x] T084 [P] [US8] E2E test for switching workflows in `tests/e2e/workflow-crud.spec.ts`
+- [ ] T085 [P] [US8] E2E test for deleting workflow in `tests/e2e/workflow-crud.spec.ts`
+
+### Implementation for User Story 8
+
+- [x] T086 [US8] Add workflow list state to WorkflowContext
+- [x] T087 [US8] Implement createWorkflow, switchWorkflow, deleteWorkflow actions
+- [x] T088 [US8] Create WorkflowList component in `src/components/sidebar/WorkflowList.tsx`
+- [x] T089 [US8] Add workflow list dropdown to Sidebar header
+- [ ] T090 [US8] Add workflow rename functionality
+- [ ] T091 [US8] Prevent deletion of last workflow with user feedback
+
+**Checkpoint**: User Story 8 complete - users can manage multiple workflows
+
+---
+
+## Phase 11: Polish & Cross-Cutting Concerns
 
 **Purpose**: Final improvements affecting multiple user stories
 
-- [ ] T074 [P] Add dark mode toggle and persist theme preference
-- [x] T075 [P] Add custom scrollbar styling matching design.html
-- [x] T076 [P] Add Material Symbols icons via Google Fonts
-- [x] T077 Verify all E2E tests pass with `pnpm test:e2e`
-- [x] T078 Run quickstart.md validation - verify setup steps work
-- [ ] T079 Final code cleanup and remove unused imports
+- [ ] T092 [P] Add dark mode toggle and persist theme preference
+- [x] T093 [P] Add custom scrollbar styling matching design.html
+- [x] T094 [P] Add Material Symbols icons via Google Fonts
+- [x] T095 Verify all E2E tests pass with `pnpm test:e2e`
+- [x] T096 Run quickstart.md validation - verify setup steps work
+- [ ] T097 Final code cleanup and remove unused imports
 
 ---
 
@@ -280,7 +330,7 @@
 
 ## Summary
 
-- **Total Tasks**: 79
+- **Total Tasks**: 97
 - **Phase 1 (Setup)**: 6 tasks
 - **Phase 2 (Foundational)**: 11 tasks
 - **Phase 3 (US1)**: 14 tasks
@@ -289,6 +339,9 @@
 - **Phase 6 (US4)**: 11 tasks
 - **Phase 7 (US5)**: 8 tasks
 - **Phase 8 (US6)**: 5 tasks
-- **Phase 9 (Polish)**: 6 tasks
+- **Phase 9 (US7 - Move Blocks)**: 8 tasks
+- **Phase 10 (US8 - Workflow CRUD)**: 10 tasks
+- **Phase 11 (Polish)**: 6 tasks
 
 **MVP Scope**: Phases 1-4 (US1 + US2) = 39 tasks
+**Full Feature Scope**: Phases 1-11 = 97 tasks
