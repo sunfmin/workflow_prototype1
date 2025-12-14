@@ -49,7 +49,7 @@ test.describe('Block Operations', () => {
     
     const canvas = page.getByTestId('canvas');
     await expect(canvas.getByText('Try', { exact: true })).toBeVisible();
-    await expect(canvas.getByText('Catch Error')).toBeVisible();
+    await expect(canvas.getByText('Catch', { exact: true })).toBeVisible();
     await expect(canvas.getByText('End Try')).toBeVisible();
     
     expect(errors).toHaveLength(0);
